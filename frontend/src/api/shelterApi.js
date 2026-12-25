@@ -42,9 +42,18 @@ export async function createShopOrder(payload) {
   const data = await apiRequest('/shop/orders', {
     method: 'POST',
     body: payload,
-    auth: false,
   });
   return data.order;
+}
+
+export async function fetchMyShopOrders() {
+  const data = await apiRequest('/shop/orders/my');
+  return data.orders ?? [];
+}
+
+export async function fetchAdminOrders() {
+  const data = await apiRequest('/admin/orders');
+  return data.orders ?? [];
 }
 
 // --- Авторизация ---

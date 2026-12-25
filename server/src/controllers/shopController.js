@@ -150,6 +150,7 @@ export const createShopOrder = asyncHandler(async (req, res) => {
   const number = await makeUniqueOrderNumber();
 
   const order = await ShopOrder.create({
+    user: req.user?._id ?? null,
     number,
     items,
     customer,
@@ -164,4 +165,13 @@ export const createShopOrder = asyncHandler(async (req, res) => {
   });
 
   res.status(201).json({ order: serializeShopOrder(order) });
+});
+
+/** GET /api/shop/orders/my — заказы текущего пользователя для личного кабинета. */
+export const listMyShopOrders = asyncHandler(async (req, res) => {
+  const orders = await ShopOrder.find({ user: req.user._id })
+    .sort({ createdAt: -1 })
+    .lean();
+
+  res.json({ orders: orders.map(serializeShopOrder) });
 });

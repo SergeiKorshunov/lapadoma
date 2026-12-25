@@ -1,5 +1,6 @@
 import { createBrowserRouter } from 'react-router-dom';
 import { Layout } from '@/components/layout/Layout/Layout';
+import { AdminRoute } from '@/components/routing/AdminRoute/AdminRoute';
 import { PrivateRoute } from '@/components/routing/PrivateRoute/PrivateRoute';
 import { HomePage } from '@/pages/HomePage/HomePage';
 import { AnimalPage } from '@/pages/AnimalPage/AnimalPage';
@@ -11,6 +12,7 @@ import { RegisterPage } from '@/pages/RegisterPage/RegisterPage';
 import { AccountPage } from '@/pages/AccountPage/AccountPage';
 import { AddAnimalPage } from '@/pages/AddAnimalPage/AddAnimalPage';
 import { EditAnimalPage } from '@/pages/EditAnimalPage/EditAnimalPage';
+import { AdminOrdersPage } from '@/pages/AdminOrdersPage/AdminOrdersPage';
 import { NotFoundPage } from '@/pages/NotFoundPage/NotFoundPage';
 
 /**
@@ -23,6 +25,7 @@ import { NotFoundPage } from '@/pages/NotFoundPage/NotFoundPage';
  *   /map                      — карта животных и объявлений по городам Крыма
  *   /help                     — мини-магазин помощи «Помогите нам»
  *   /login, /register         — вход и регистрация
+ *   /admin                    — защищённая админ-страница со всеми заказами
  *
  * Приватные (обёрнуты PrivateRoute):
  *   /account                        — личный кабинет
@@ -51,6 +54,11 @@ export const router = createBrowserRouter([
           { path: 'account/animals/new', element: <AddAnimalPage /> },
           { path: 'account/animals/:animalId/edit', element: <EditAnimalPage /> },
         ],
+      },
+
+      {
+        element: <AdminRoute />,
+        children: [{ path: 'admin', element: <AdminOrdersPage /> }],
       },
 
       { path: '*', element: <NotFoundPage /> },

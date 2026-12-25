@@ -1,9 +1,14 @@
+import { isAdminEmail } from './isAdmin.js';
+
 /** Публичные поля пользователя — без passwordHash и служебных полей Mongoose. */
 export function serializeUser(user) {
+  const email = String(user.email ?? '').toLowerCase();
+
   return {
     id: user._id.toString(),
     name: user.name,
     email: user.email,
+    isAdmin: isAdminEmail(email),
     createdAt: user.createdAt,
   };
 }
@@ -85,8 +90,11 @@ export function serializeShopProduct(product) {
   };
 }
 
-/** Заказ для ответа API: без контактов покупателя, но с номером, итогом и статусом. */
-export function serializeShopOrder(order) {
+/**
+ * Заказ для ответа API: без контактов покупателя, но с номером, итогом и статусом.
+ * includeCustomer нужен только защищённой админ-странице.
+ */
+export function serializeShopOrder(order, { includeCustomer = false } = {}) {
   const value = typeof order.toObject === 'function' ? order.toObject() : order;
   const payment = value.payment ?? {};
 
@@ -101,6 +109,7 @@ export function serializeShopOrder(order) {
       lineTotal: item.lineTotal,
     })),
     total: value.total,
+    belongsToAccount: Boolean(value.user),
     payment: {
       method: payment.method,
       mode: payment.mode,
@@ -108,6 +117,15 @@ export function serializeShopOrder(order) {
       last4: payment.last4,
       reference: payment.reference,
     },
+    ...(includeCustomer && value.customer
+      ? {
+          customer: {
+            name: value.customer.name,
+            contact: value.customer.contact,
+            comment: value.customer.comment ?? '',
+          },
+        }
+      : {}),
     createdAt: value.createdAt,
   };
 }

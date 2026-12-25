@@ -25,6 +25,12 @@ export const env = {
     .split(',')
     .map((origin) => origin.trim())
     .filter(Boolean),
+  // Email-адреса администраторов (через запятую). Админ-доступ получает
+  // только существующий пользователь с одним из этих адресов.
+  adminEmails: (process.env.ADMIN_EMAILS ?? '')
+    .split(',')
+    .map((email) => email.trim().toLowerCase())
+    .filter(Boolean),
 };
 
 function readBoolean(value, fallback) {

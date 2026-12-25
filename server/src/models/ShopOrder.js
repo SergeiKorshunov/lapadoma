@@ -27,6 +27,12 @@ const shopOrderItemSchema = new mongoose.Schema(
 
 const shopOrderSchema = new mongoose.Schema(
   {
+    // null — гостевой заказ; ObjectId — заказ оформлен после входа в аккаунт.
+    user: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'User',
+      default: null,
+    },
     number: {
       type: String,
       required: true,
@@ -102,5 +108,6 @@ const shopOrderSchema = new mongoose.Schema(
 );
 
 shopOrderSchema.index({ createdAt: -1 });
+shopOrderSchema.index({ user: 1, createdAt: -1 });
 
 export const ShopOrder = mongoose.model('ShopOrder', shopOrderSchema);

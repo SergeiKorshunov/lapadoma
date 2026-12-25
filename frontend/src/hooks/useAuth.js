@@ -14,6 +14,7 @@ export function useAuth() {
   return {
     user,
     isAuthenticated: Boolean(user),
+    isAdmin: Boolean(user?.isAdmin),
     login,
     register,
     logout,

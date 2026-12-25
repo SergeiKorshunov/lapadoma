@@ -1,19 +1,37 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { ArrowUpRight, CircleCheck, Heart, PawPrint, Plus } from 'lucide-react';
+import {
+  ArrowUpRight,
+  CircleCheck,
+  Heart,
+  PawPrint,
+  Plus,
+  ShieldCheck,
+  ShoppingBag,
+} from 'lucide-react';
 import { AccountAnimalCard } from '@/components/animals/AccountAnimalCard/AccountAnimalCard';
+import { ShopOrderCard } from '@/components/shop/ShopOrderCard/ShopOrderCard';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs/Breadcrumbs';
-import { Button, Card, ConfirmDialog } from '@/components/ui';
+import { Button, Card, ConfirmDialog, ErrorState, Loader } from '@/components/ui';
 import { SHELTER_CONTACT } from '@/data/reference';
 import { useAnimals } from '@/hooks/useAnimals';
 import { useAuth } from '@/hooks/useAuth';
+import { useMyShopOrders } from '@/hooks/useMyShopOrders';
 import { getInitials } from '@/utils/getInitials';
 import { pluralize } from '@/utils/formatAge';
 import styles from './AccountPage.module.css';
 
 export function AccountPage() {
-  const { user } = useAuth();
+  const { user, isAdmin } = useAuth();
   const { animals, deleteAnimal } = useAnimals();
+  const {
+    orders,
+    status: ordersStatus,
+    error: ordersError,
+    isLoading: isOrdersLoading,
+    isReady: areOrdersReady,
+    refetch: refetchOrders,
+  } = useMyShopOrders();
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -139,6 +157,30 @@ export function AccountPage() {
           </dl>
         </section>
 
+        {isAdmin && (
+          <aside className={styles.adminBar}>
+            <span className={styles.adminIcon} aria-hidden="true">
+              <ShieldCheck />
+            </span>
+            <div className={styles.adminText}>
+              <p className={styles.adminKicker}>Доступ администратора</p>
+              <p className={styles.adminTitle}>Все заказы магазина</p>
+              <p className={styles.adminLead}>
+                Состав, суммы, статусы и контакты покупателей в одном месте.
+              </p>
+            </div>
+            <Button
+              as={Link}
+              to="/admin"
+              variant="secondary"
+              size="sm"
+              rightIcon={ArrowUpRight}
+            >
+              Открыть
+            </Button>
+          </aside>
+        )}
+
         <div className={styles.content}>
           <section className={styles.listings} aria-labelledby="my-listings-title">
             <div className={styles.sectionHead}>
@@ -187,6 +229,68 @@ export function AccountPage() {
                 </Button>
               </Card>
             )}
+
+            <section
+              className={styles.ordersSection}
+              aria-labelledby="my-orders-title"
+            >
+              <div className={styles.sectionHead}>
+                <div>
+                  <p className={styles.kicker}>История помощи</p>
+                  <h2 id="my-orders-title" className={styles.sectionTitle}>
+                    Мои заказы
+                  </h2>
+                </div>
+                {areOrdersReady && (
+                  <span
+                    className={styles.count}
+                    aria-label={`Количество заказов: ${orders.length}`}
+                  >
+                    {orders.length}
+                  </span>
+                )}
+              </div>
+
+              {isOrdersLoading && <Loader size="sm" label="Загружаем заказы…" />}
+
+              {ordersStatus === 'error' && (
+                <ErrorState
+                  title="Не удалось загрузить заказы"
+                  message={ordersError}
+                  onRetry={refetchOrders}
+                />
+              )}
+
+              {areOrdersReady && orders.length === 0 && (
+                <Card className={styles.empty}>
+                  <span className={styles.emptyIcon} aria-hidden="true">
+                    <ShoppingBag />
+                  </span>
+                  <h3>Заказов пока нет</h3>
+                  <p>
+                    Оформите помощь в мини-магазине — заказ появится здесь, если
+                    вы вошли в аккаунт перед оформлением.
+                  </p>
+                  <Button as={Link} to="/help" variant="secondary" leftIcon={ShoppingBag}>
+                    Перейти в магазин
+                  </Button>
+                </Card>
+              )}
+
+              {areOrdersReady && orders.length > 0 && (
+                <>
+                  <div className={styles.ordersList}>
+                    {orders.map((order) => (
+                      <ShopOrderCard key={order.id} order={order} />
+                    ))}
+                  </div>
+                  <p className={styles.listNote}>
+                    Здесь отображаются заказы, оформленные после входа в аккаунт.
+                    Гостевые заказы видит администратор.
+                  </p>
+                </>
+              )}
+            </section>
           </section>
 
           <aside className={styles.aside}>

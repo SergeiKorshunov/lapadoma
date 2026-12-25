@@ -1,9 +1,15 @@
 import { Router } from 'express';
-import { createShopOrder, listShopProducts } from '../controllers/shopController.js';
+import {
+  createShopOrder,
+  listMyShopOrders,
+  listShopProducts,
+} from '../controllers/shopController.js';
+import { optionalAuth, requireAuth } from '../middleware/authMiddleware.js';
 
 const router = Router();
 
 router.get('/products', listShopProducts);
-router.post('/orders', createShopOrder);
+router.get('/orders/my', requireAuth, listMyShopOrders);
+router.post('/orders', optionalAuth, createShopOrder);
 
 export default router;

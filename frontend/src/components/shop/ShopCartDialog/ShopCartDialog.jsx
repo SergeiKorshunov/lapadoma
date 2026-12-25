@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
   ArrowLeft,
   Check,
@@ -78,7 +79,7 @@ export function ShopCartDialog({ open, onClose, paymentMode = 'demo' }) {
   const dialogRef = useRef(null);
   const titleId = useId();
   const formId = useId().replace(/:/g, '');
-  const { user } = useAuth();
+  const { user, isAuthenticated } = useAuth();
 
   const items = useCartStore((state) => state.items);
   const increase = useCartStore((state) => state.increase);
@@ -386,6 +387,28 @@ export function ShopCartDialog({ open, onClose, paymentMode = 'demo' }) {
                 <strong>{formatRub(total)}</strong>
               </div>
 
+              {isAuthenticated ? (
+                <p className={styles.accountNotice}>
+                  <Check aria-hidden="true" />
+                  Заказ сохранится в личном кабинете, в разделе «Мои заказы».
+                </p>
+              ) : (
+                <p className={styles.guestNotice}>
+                  <Info aria-hidden="true" />
+                  <span>
+                    Вы не вошли в аккаунт. Заказ можно оформить, но он не появится
+                    в «Моих заказах».{' '}
+                    <Link
+                      to="/login"
+                      state={{ from: { pathname: '/help', search: '' } }}
+                      onClick={handleClose}
+                    >
+                      Войти
+                    </Link>
+                  </span>
+                </p>
+              )}
+
               <form
                 id={formId}
                 className={styles.form}
@@ -569,6 +592,15 @@ export function ShopCartDialog({ open, onClose, paymentMode = 'demo' }) {
                 <p className={styles.successNote}>
                   Мы свяжемся с вами по указанному контакту, чтобы уточнить детали.
                 </p>
+                {order?.belongsToAccount ? (
+                  <p className={styles.successAccount}>
+                    Заказ сохранён в личном кабинете — раздел «Мои заказы».
+                  </p>
+                ) : (
+                  <p className={styles.successGuest}>
+                    Заказ оформлен без привязки к аккаунту. Его видит администратор.
+                  </p>
+                )}
                 {(order?.payment?.mode ?? paymentMode) === 'demo' && (
                   <p className={styles.demoSmall}>
                     Оплата прошла в демонстрационном режиме — деньги не списаны.

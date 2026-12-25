@@ -1,6 +1,7 @@
 import cors from 'cors';
 import express from 'express';
 import { env } from './config/env.js';
+import adminRoutes from './routes/adminRoutes.js';
 import authRoutes from './routes/authRoutes.js';
 import animalsRoutes from './routes/animalsRoutes.js';
 import avitoRoutes from './routes/avitoRoutes.js';
@@ -35,6 +36,7 @@ export function createApp() {
   });
 
   app.use('/api/auth', authRoutes);
+  app.use('/api/admin', adminRoutes);
   app.use('/api/animals', animalsRoutes);
   app.use('/api/avito', avitoRoutes);
   app.use('/api/curators', curatorsRoutes);
