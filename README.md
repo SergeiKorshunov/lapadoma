@@ -23,6 +23,9 @@ git add -A
 git commit -m "Что изменил"
 git push
 
+
+Вариант сайта: https://SergeiKorshunov.github.io/lapadoma/
+
 Структура проекта
 
 ```
