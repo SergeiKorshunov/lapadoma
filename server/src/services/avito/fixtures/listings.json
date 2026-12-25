@@ -1,0 +1,182 @@
+[
+  {
+    "externalId": "fixture-avito-cat-1",
+    "title": "Отдам котёнка в добрые руки",
+    "url": "https://www.avito.ru/respublika_krym/koshki?q=%D0%BE%D1%82%D0%B4%D0%B0%D0%BC+%D0%BA%D0%BE%D1%82%D0%B5%D0%BD%D0%BA%D0%B0&s=104",
+    "description": "Малышка ищет заботливую семью. К лотку приучена, ест самостоятельно, любит людей и другие игрушки. Отдаём в добрые руки, потому что не можем оставить у себя из-за аллергии.",
+    "price": 0,
+    "priceText": "Бесплатно",
+    "species": "cat",
+    "breed": "Метис",
+    "sex": "female",
+    "ageMonths": 3,
+    "city": "Симферополь",
+    "region": "Республика Крым",
+    "images": [
+      "/images/animals/asya.svg"
+    ],
+    "sellerName": "Ольга",
+    "sellerProfileUrl": "",
+    "publishedAt": "2026-12-24T07:10:00.000Z",
+    "traits": [
+      "Ласковая",
+      "Игривая"
+    ],
+    "vaccinated": true,
+    "sterilized": false,
+    "matchedQueries": [
+      "отдам котенка"
+    ],
+    "sellerType": "Частное лицо"
+  },
+  {
+    "externalId": "fixture-avito-cat-2",
+    "title": "Котёнок бесплатно, ищет дом",
+    "url": "https://www.avito.ru/respublika_krym/koshki?q=%D0%BA%D0%BE%D1%82%D0%B5%D0%BD%D0%BE%D0%BA+%D0%B1%D0%B5%D1%81%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D0%BE&s=104",
+    "description": "Мальчик, около двух месяцев. Приучен к лотку, кушает сухой и влажный корм. Очень контактный и любознательный, просится на руки. Ищем дом навсегда.",
+    "price": 0,
+    "priceText": "Бесплатно",
+    "species": "cat",
+    "breed": "Беспородный",
+    "sex": "male",
+    "ageMonths": 2,
+    "city": "Севастополь",
+    "region": "Республика Крым",
+    "images": [
+      "/images/animals/feliks.svg"
+    ],
+    "sellerName": "Ирина",
+    "sellerProfileUrl": "",
+    "publishedAt": "2026-12-24T06:35:00.000Z",
+    "traits": [
+      "Контактный",
+      "Любознательный"
+    ],
+    "vaccinated": false,
+    "sterilized": false,
+    "matchedQueries": [
+      "котенок бесплатно"
+    ],
+    "sellerType": "Частное лицо"
+  },
+  {
+    "externalId": "fixture-avito-cat-3",
+    "title": "Кошка в добрые руки, стерилизована",
+    "url": "https://www.avito.ru/respublika_krym/koshki?q=%D0%BA%D0%BE%D1%88%D0%BA%D0%B0&s=104",
+    "description": "Домашняя кошка, стерилизована и привита. Сейчас живёт у родственников: хозяин переехал, к сожалению, взять её с собой не смог. Очень спокойная, знает лоток, любит лежать рядом и наблюдать за людьми.",
+    "price": 0,
+    "priceText": "Бесплатно",
+    "species": "cat",
+    "breed": "Беспородная",
+    "sex": "female",
+    "ageMonths": 24,
+    "city": "Ялта",
+    "region": "Республика Крым",
+    "images": [
+      "/images/animals/taina.svg"
+    ],
+    "sellerName": "Наталья",
+    "sellerProfileUrl": "",
+    "publishedAt": "2026-12-23T18:20:00.000Z",
+    "traits": [
+      "Спокойная",
+      "Ласковая"
+    ],
+    "vaccinated": true,
+    "sterilized": true,
+    "matchedQueries": [
+      "кошка"
+    ],
+    "sellerType": "Частное лицо"
+  },
+  {
+    "externalId": "fixture-avito-dog-1",
+    "title": "Отдам щенка в добрые руки",
+    "url": "https://www.avito.ru/respublika_krym/sobaki?q=%D0%BE%D1%82%D0%B4%D0%B0%D0%BC+%D1%89%D0%B5%D0%BD%D0%BA%D0%B0&s=104",
+    "description": "Щенок мальчик, четыре месяца. Активный, любит прогулки и игры, приучен к пелёнке. Ищем ответственных хозяев, готовых заниматься воспитанием. Звоните или пишите.",
+    "price": 0,
+    "priceText": "Бесплатно",
+    "species": "dog",
+    "breed": "Метис",
+    "sex": "male",
+    "ageMonths": 4,
+    "city": "Керчь",
+    "region": "Республика Крым",
+    "images": [
+      "/images/animals/grom.svg"
+    ],
+    "sellerName": "Андрей",
+    "sellerProfileUrl": "",
+    "publishedAt": "2026-12-24T05:50:00.000Z",
+    "traits": [
+      "Активный",
+      "Игривый"
+    ],
+    "vaccinated": true,
+    "sterilized": false,
+    "matchedQueries": [
+      "отдам щенка"
+    ],
+    "sellerType": "Частное лицо"
+  },
+  {
+    "externalId": "fixture-avito-dog-2",
+    "title": "Щенок бесплатно, девочка",
+    "url": "https://www.avito.ru/respublika_krym/sobaki?q=%D1%89%D0%B5%D0%BD%D0%BE%D0%BA+%D0%B1%D0%B5%D1%81%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D0%BE&s=104",
+    "description": "Девочка, пять месяцев. Добрая и очень ласковая, ладит с детьми и кошками. Хорошо ходит на поводке, знает место. Отдаём в семью, где смогут уделять ей время.",
+    "price": 0,
+    "priceText": "Бесплатно",
+    "species": "dog",
+    "breed": "Метис",
+    "sex": "female",
+    "ageMonths": 5,
+    "city": "Евпатория",
+    "region": "Республика Крым",
+    "images": [
+      "/images/animals/eva.svg"
+    ],
+    "sellerName": "Мария",
+    "sellerProfileUrl": "",
+    "publishedAt": "2026-12-23T14:40:00.000Z",
+    "traits": [
+      "Добрая",
+      "Ласковая"
+    ],
+    "vaccinated": true,
+    "sterilized": false,
+    "matchedQueries": [
+      "щенок бесплатно"
+    ],
+    "sellerType": "Частное лицо"
+  },
+  {
+    "externalId": "fixture-avito-dog-3",
+    "title": "Собака ищет дом, добрая и спокойная",
+    "url": "https://www.avito.ru/respublika_krym/sobaki?q=%D1%81%D0%BE%D0%B1%D0%B0%D0%BA%D0%B0&s=104",
+    "description": "Взрослая собака, около трёх лет. Стерилизована, привита, спокойная и очень человекоориентированная. Осталась без хозяина после переезда родственников. Ищет дом, где её будут любить.",
+    "price": 0,
+    "priceText": "Бесплатно",
+    "species": "dog",
+    "breed": "Беспородная",
+    "sex": "female",
+    "ageMonths": 36,
+    "city": "Феодосия",
+    "region": "Республика Крым",
+    "images": [
+      "/images/animals/nika.svg"
+    ],
+    "sellerName": "Павел",
+    "sellerProfileUrl": "",
+    "publishedAt": "2026-12-22T19:15:00.000Z",
+    "traits": [
+      "Спокойная",
+      "К людям"
+    ],
+    "vaccinated": true,
+    "sterilized": true,
+    "matchedQueries": [
+      "собака"
+    ],
+    "sellerType": "Частное лицо"
+  }
+]

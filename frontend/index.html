@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#F6F0E4" />
+    <meta
+      name="description"
+      content="ЛапаДома — приют для кошек и собак. Найдите питомца, который ждёт встречи именно с вами."
+    />
+    <script>
+      // Применяем сохранённую тему до первой отрисовки, чтобы не было вспышки.
+      (function () {
+        try {
+          var theme = localStorage.getItem('lapadoma:theme');
+          if (theme !== 'dark' && theme !== 'light') return;
+          document.documentElement.dataset.theme = theme;
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) {
+            meta.setAttribute('content', theme === 'dark' ? '#151223' : '#F6F0E4');
+          }
+        } catch (error) {
+          // localStorage может быть недоступен — тогда останется светлая тема.
+        }
+      })();
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!--
+      <title> управляется из React-страниц (React 19 hoisting).
+      Статический title здесь не дублируем, иначе в <head> окажется два тега.
+    -->
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

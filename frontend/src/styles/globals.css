@@ -1,0 +1,295 @@
+:root {
+  color-scheme: light;
+
+  /* Палитра «тёплый приют» */
+  --color-bg: #f6f0e4;
+  --color-bg-deep: #eee5d5;
+  --color-surface: #fffcf6;
+  --color-surface-soft: #faf5ec;
+  --color-ink: #1f3027;
+  --color-ink-soft: #4d5d54;
+  --color-ink-faint: #606d65;
+  --color-primary: #2f5b45;
+  --color-primary-dark: #203e30;
+  --color-primary-soft: #dce8df;
+  --color-accent: #e36f4b;
+  --color-accent-dark: #c45836;
+  /* Достаточно тёмный оттенок для мелкого текста на светлом фоне (WCAG AA). */
+  --color-accent-ink: #a24024;
+  --color-accent-bright: #e97652;
+  --color-accent-bright-hover: #ec8261;
+  --color-accent-soft: #f7d7c5;
+  --color-sun: #f1c56a;
+  --color-sun-soft: #faebc8;
+  --color-line: #e5daca;
+  --color-line-strong: #d3c4ae;
+  --color-danger: #b44a3f;
+  --color-danger-soft: #fbe7e3;
+  --color-focus: #1d6c52;
+
+  /* Семантические токены для светлой и ночной темы */
+  --color-primary-fill: #2f5b45;
+  --color-primary-fill-hover: #274c3a;
+  --color-on-primary-fill: #fffaf2;
+  --color-on-accent: #1f3027;
+  --color-on-accent-fill: #fffaf2;
+  --color-accent-on-dark: #f7d7c5;
+  --color-on-sun-soft: #6b4e1f;
+  --color-danger-fill: #b44a3f;
+  --color-danger-fill-hover: #9d3d33;
+  --color-floating-surface: rgb(255 252 246 / 92%);
+  --color-floating-border: rgb(255 255 255 / 65%);
+  --color-chip-surface: rgb(255 252 246 / 55%);
+  --color-header-bg: rgb(246 240 228 / 88%);
+  --color-header-border: rgb(229 218 202 / 72%);
+  --color-hover-tint: rgb(47 91 69 / 6%);
+  --color-button-secondary-hover: #fffdf9;
+  --color-page-glow: rgb(227 111 75 / 6%);
+  --color-focus-ring: rgb(47 91 69 / 13%);
+  --color-danger-field-bg: #fffaf8;
+  --color-selection-bg: #e36f4b;
+  --color-selection-ink: #fffaf2;
+  --color-select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%2358685f' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  --color-auth-overlay-start: rgb(32 62 48 / 4%);
+  --color-auth-overlay-mid: rgb(32 62 48 / 14%);
+  --color-auth-overlay-end: rgb(22 43 33 / 90%);
+  --color-primary-shadow: rgb(47 91 69 / 20%);
+  --color-accent-shadow: rgb(227 111 75 / 22%);
+
+  /* Типографика */
+  --font-display: 'Unbounded Variable', 'Unbounded', system-ui, sans-serif;
+  --font-body: 'Manrope Variable', 'Manrope', system-ui, sans-serif;
+
+  /* Ритм и формы */
+  --container: 1180px;
+  --page-gutter: clamp(18px, 4vw, 32px);
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 28px;
+  --radius-xl: 36px;
+  --radius-pill: 999px;
+
+  /* Тени и анимации */
+  --shadow-sm: 0 8px 24px rgb(31 48 39 / 6%);
+  --shadow-md: 0 22px 55px rgb(31 48 39 / 10%);
+  --shadow-lg: 0 32px 80px rgb(31 48 39 / 14%);
+  --transition: 180ms ease;
+}
+
+/*
+ * Ночная тема: синевато-фиолетовая глубина, тёплый ламповый свет
+ * и золотистые акценты. Все компоненты читают те же CSS-переменные.
+ */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --color-bg: #151223;
+  --color-bg-deep: #1e1834;
+  --color-surface: #251f3d;
+  --color-surface-soft: #1c1730;
+  --color-ink: #fbf0dd;
+  --color-ink-soft: #d9cdea;
+  --color-ink-faint: #b8aad0;
+  --color-primary: #f1c879;
+  --color-primary-fill: #5d4a9c;
+  --color-primary-fill-hover: #4c3b84;
+  --color-primary-dark: #2b2149;
+  --color-primary-soft: #352b54;
+  --color-accent: #a85a31;
+  --color-accent-dark: #ffd08a;
+  --color-accent-ink: #ffd392;
+  --color-accent-bright: #f2c46c;
+  --color-accent-bright-hover: #ffd58b;
+  --color-accent-soft: #3a2b35;
+  --color-accent-on-dark: #ffe0aa;
+  --color-sun: #f8cb70;
+  --color-sun-soft: #3d3054;
+  --color-on-sun-soft: #ffd99c;
+  --color-line: #3a3155;
+  --color-line-strong: #56477a;
+  --color-danger: #ffb3a8;
+  --color-danger-soft: #402c35;
+  --color-danger-fill: #9a4341;
+  --color-danger-fill-hover: #7c3737;
+  --color-focus: #f5cc7c;
+  --color-on-accent: #2b1d31;
+  --color-floating-surface: rgb(30 24 52 / 94%);
+  --color-floating-border: rgb(255 255 255 / 14%);
+  --color-chip-surface: rgb(30 24 52 / 72%);
+  --color-header-bg: rgb(21 18 37 / 88%);
+  --color-header-border: rgb(134 112 188 / 28%);
+  --color-hover-tint: rgb(255 219 158 / 10%);
+  --color-button-secondary-hover: #30284c;
+  --color-page-glow: rgb(242 200 121 / 8%);
+  --color-focus-ring: rgb(242 200 121 / 18%);
+  --color-danger-field-bg: #3f2930;
+  --color-selection-bg: #f1c879;
+  --color-selection-ink: #2b1d31;
+  --color-select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23d9cdea' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  --color-auth-overlay-start: rgb(36 24 62 / 16%);
+  --color-auth-overlay-mid: rgb(36 24 62 / 38%);
+  --color-auth-overlay-end: rgb(20 14 36 / 94%);
+  --color-primary-shadow: rgb(0 0 0 / 35%);
+  --color-accent-shadow: rgb(0 0 0 / 30%);
+
+  --shadow-sm: 0 8px 24px rgb(0 0 0 / 25%);
+  --shadow-md: 0 22px 55px rgb(0 0 0 / 34%);
+  --shadow-lg: 0 32px 80px rgb(0 0 0 / 45%);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  background-color: var(--color-bg);
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 8% 0%, var(--color-page-glow), transparent 28rem),
+    var(--color-bg);
+  color: var(--color-ink-soft);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.14;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  color: inherit;
+  font: inherit;
+}
+
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+legend {
+  padding: 0;
+}
+
+::selection {
+  background: var(--color-selection-bg);
+  color: var(--color-selection-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+.container {
+  width: 100%;
+  max-width: calc(var(--container) + var(--page-gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--page-gutter);
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  clip: rect(0 0 0 0) !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 200;
+  padding: 12px 18px;
+  border-radius: var(--radius-sm);
+  background: var(--color-primary-dark);
+  color: #fffaf2;
+  font-weight: 700;
+  transform: translateY(-150%);
+  transition: transform var(--transition);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

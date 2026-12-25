@@ -1,0 +1,497 @@
+.layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+
+  --story-cat: #e6a262;
+  --story-cat-light: #f8d9b8;
+  --story-cat-line: #8d5d3a;
+  --story-cat-nose: #d98374;
+  --story-cat-gray: #98a2ab;
+  --story-cat-gray-light: #e7e1d9;
+  --story-cat-gray-line: #5d6367;
+  --story-dog: #cf9564;
+  --story-dog-light: #f2d7b5;
+  --story-dog-dark: #b47c50;
+  --story-dog-line: #6c4834;
+  --story-dog-nose: #4d3328;
+  --story-tongue: #e48c8b;
+  --story-person-skin: #e8b68f;
+  --story-person-skin-dark: #cf9871;
+  --story-person-hair: #5c3c2e;
+  --story-person-top: #6c8b7c;
+  --story-person-top-dark: #567365;
+  --story-person-top-alt: #b97d6e;
+  --story-person-top-alt-dark: #976355;
+  --story-person-pants: #52627f;
+  --story-person-pants-dark: #3d4b63;
+  --story-line: #5b4136;
+  --story-eye: #fff7e9;
+  --story-yarn: #d87f79;
+  --story-yarn-dark: #b65f5e;
+  --story-frisbee: #eab75c;
+  --story-frisbee-dark: #c9933d;
+  --story-branch: #8b6042;
+  --story-branch-dark: #6d4a35;
+  --story-leaf: #799a77;
+  --story-leaf-dark: #5e7b60;
+  --story-bowl: #b57a66;
+  --story-bowl-dark: #915d4c;
+  --story-food: #be8659;
+  --story-food-dark: #9b6a47;
+  --story-heart: #d87369;
+  --story-motion: #e8c58f;
+  --story-shadow: #d8b693;
+}
+
+:global([data-theme='dark']) .layer {
+  --story-cat: #efb174;
+  --story-cat-light: #ffe1bd;
+  --story-cat-line: #3e2b26;
+  --story-cat-nose: #e08b7c;
+  --story-cat-gray: #b1b4c9;
+  --story-cat-gray-light: #e3deeb;
+  --story-cat-gray-line: #35303e;
+  --story-dog: #dfa36c;
+  --story-dog-light: #f7dfc2;
+  --story-dog-dark: #bd8558;
+  --story-dog-line: #3e2c28;
+  --story-dog-nose: #2e1f1c;
+  --story-tongue: #ee9fa1;
+  --story-person-skin: #efbf96;
+  --story-person-skin-dark: #cf9973;
+  --story-person-hair: #3d2a23;
+  --story-person-top: #7d659f;
+  --story-person-top-dark: #604b82;
+  --story-person-top-alt: #c78c79;
+  --story-person-top-alt-dark: #a06c5e;
+  --story-person-pants: #3e3d61;
+  --story-person-pants-dark: #30304f;
+  --story-line: #2d2030;
+  --story-eye: #fff4e4;
+  --story-yarn: #e38b86;
+  --story-yarn-dark: #c56b6c;
+  --story-frisbee: #f4c96f;
+  --story-frisbee-dark: #d6a44d;
+  --story-branch: #ae7a57;
+  --story-branch-dark: #8b5d42;
+  --story-leaf: #85a686;
+  --story-leaf-dark: #6c8b70;
+  --story-bowl: #cf8e79;
+  --story-bowl-dark: #a76c5d;
+  --story-food: #d19b69;
+  --story-food-dark: #ad7c55;
+  --story-heart: #f08a80;
+  --story-motion: #f4d18f;
+  --story-shadow: #090713;
+}
+
+.scene {
+  --scene-ground: #d7b590;
+  --scene-wall: #f4e5cf;
+  --scene-room: #fff6e7;
+  --scene-floor: #d7ac80;
+  --scene-roof: #c78466;
+  --scene-roof-dark: #b16f55;
+  --scene-chimney: #b77b5f;
+  --scene-chimney-dark: #a3664e;
+  --scene-window-frame: #a96d50;
+  --scene-sky: #b8dce5;
+  --scene-sun: #f7c85f;
+  --scene-moon: #f8e4aa;
+  --scene-star: #fff3cb;
+  --scene-curtain: #e5b3a2;
+  --scene-curtain-dark: #d29383;
+  --scene-rug: #d9a987;
+  --scene-rug-inner: #ebcdb4;
+  --scene-lamp-glow: #ffe4a4;
+  --scene-lamp: #f2c568;
+  --scene-lamp-top: #ffdb92;
+  --scene-lamp-pole: #6f5545;
+  --scene-chair: #567f68;
+  --scene-chair-dark: #456b57;
+  --scene-chair-light: #78a084;
+  --scene-cushion: #ead0b7;
+  --scene-blanket: #c77c6b;
+  --scene-blanket-stripe: #f1d2ad;
+  --scene-cat: #e6a262;
+  --scene-cat-light: #f8d9b8;
+  --scene-cat-line: #8d5d3a;
+  --scene-cat-nose: #d98374;
+  --scene-wood: #7d5941;
+  --scene-table: #a77552;
+  --scene-mug: #d78d66;
+  --scene-mug-light: #f4d9bd;
+  --scene-steam: #f4ead9;
+  --scene-smoke: #ead8c1;
+
+  position: absolute;
+  top: 16rem;
+  right: clamp(-170px, -8vw, -36px);
+  width: clamp(420px, 53vw, 780px);
+  height: auto;
+  opacity: 0.28;
+  transform: rotate(-1.4deg);
+  transform-origin: right bottom;
+  transition: opacity 260ms ease;
+}
+
+/* Маленькие истории распределены по высоте страницы и прокручиваются вместе с ней. */
+.wallpaperStory {
+  position: absolute;
+  opacity: 0.32;
+  transition: opacity 260ms ease;
+}
+
+:global([data-theme='dark']) .wallpaperStory {
+  opacity: 0.54;
+}
+
+.storyBall {
+  top: 40rem;
+  left: 4%;
+  width: clamp(190px, 18vw, 270px);
+  transform: rotate(-1.5deg);
+}
+
+.storyFrisbee {
+  top: 60rem;
+  right: 4%;
+  width: clamp(210px, 20vw, 300px);
+  transform: rotate(1.2deg);
+}
+
+.storyBranch {
+  top: 76rem;
+  right: 8%;
+  width: clamp(220px, 21vw, 320px);
+  transform: rotate(-0.8deg);
+}
+
+.storySleepCat {
+  top: 96rem;
+  left: 8%;
+  width: clamp(200px, 18vw, 280px);
+  transform: rotate(1.4deg);
+}
+
+.storyBackDog {
+  top: 120rem;
+  right: 5%;
+  width: clamp(210px, 20vw, 300px);
+  transform: rotate(-1.1deg);
+}
+
+.storyHug {
+  top: 144rem;
+  left: 4%;
+  width: clamp(220px, 21vw, 320px);
+  transform: rotate(0.8deg);
+}
+
+.storyLapCat {
+  top: 168rem;
+  right: 7%;
+  width: clamp(220px, 21vw, 320px);
+  transform: rotate(-1.3deg);
+}
+
+.storyEatingCat {
+  top: 192rem;
+  left: 6%;
+  width: clamp(190px, 18vw, 270px);
+  transform: rotate(1.2deg);
+}
+
+:global([data-theme='dark']) .scene {
+  --scene-ground: #090713;
+  --scene-wall: #2c2349;
+  --scene-room: #251f3e;
+  --scene-floor: #40325b;
+  --scene-roof: #31234f;
+  --scene-roof-dark: #271b42;
+  --scene-chimney: #3e2b60;
+  --scene-chimney-dark: #32214f;
+  --scene-window-frame: #594577;
+  --scene-sky: #12122f;
+  --scene-sun: #f5c66b;
+  --scene-moon: #f6d99e;
+  --scene-star: #fff0c6;
+  --scene-curtain: #5a467e;
+  --scene-curtain-dark: #4a3a69;
+  --scene-rug: #5a4370;
+  --scene-rug-inner: #71578a;
+  --scene-lamp-glow: #ffd78a;
+  --scene-lamp: #f6c56f;
+  --scene-lamp-top: #ffe0a0;
+  --scene-lamp-pole: #3c2b50;
+  --scene-chair: #7f5fa5;
+  --scene-chair-dark: #6a4d8b;
+  --scene-chair-light: #9e7ec2;
+  --scene-cushion: #b996a4;
+  --scene-blanket: #b4798e;
+  --scene-blanket-stripe: #f2d0b0;
+  --scene-cat: #efb174;
+  --scene-cat-light: #ffe1bd;
+  --scene-cat-line: #7d4e34;
+  --scene-cat-nose: #cd7a6e;
+  --scene-wood: #2e2143;
+  --scene-table: #583f66;
+  --scene-mug: #bd785f;
+  --scene-mug-light: #e0b798;
+  --scene-steam: #d7c3e6;
+  --scene-smoke: #c9b5dc;
+
+  opacity: 0.5;
+}
+
+.nightOnly {
+  opacity: 0;
+  transition: opacity 260ms ease;
+}
+
+:global([data-theme='dark']) .nightOnly {
+  opacity: 1;
+}
+
+.dayOnly {
+  transition: opacity 260ms ease;
+}
+
+:global([data-theme='dark']) .dayOnly {
+  opacity: 0;
+}
+
+.groundShadow {
+  fill: var(--scene-ground);
+  opacity: 0.48;
+}
+
+.roof {
+  fill: var(--scene-roof);
+}
+
+.roofEave {
+  fill: var(--scene-roof-dark);
+  opacity: 0.65;
+}
+
+.chimney {
+  fill: var(--scene-chimney);
+}
+
+.chimneyCap {
+  fill: var(--scene-chimney-dark);
+}
+
+.smoke {
+  fill: var(--scene-smoke);
+  opacity: 0.52;
+}
+
+.wall {
+  fill: var(--scene-wall);
+}
+
+.room {
+  fill: var(--scene-room);
+}
+
+.floor {
+  fill: var(--scene-floor);
+}
+
+.rug {
+  fill: var(--scene-rug);
+}
+
+.rugInner {
+  fill: var(--scene-rug-inner);
+  opacity: 0.75;
+}
+
+.windowFrame {
+  fill: var(--scene-window-frame);
+}
+
+.windowSky {
+  fill: var(--scene-sky);
+}
+
+.windowCross {
+  fill: none;
+  stroke: var(--scene-window-frame);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.windowSill {
+  fill: var(--scene-window-frame);
+}
+
+.curtain {
+  fill: var(--scene-curtain);
+}
+
+.curtainTie {
+  fill: var(--scene-curtain-dark);
+}
+
+.sun {
+  fill: var(--scene-sun);
+}
+
+.sunRay {
+  fill: none;
+  stroke: var(--scene-sun);
+  stroke-width: 3;
+  stroke-linecap: round;
+  opacity: 0.8;
+}
+
+.moon {
+  fill: var(--scene-moon);
+}
+
+.star,
+.windowStar {
+  fill: var(--scene-star);
+}
+
+.chairLeg {
+  fill: var(--scene-wood);
+}
+
+.chairBack {
+  fill: var(--scene-chair);
+}
+
+.chairBackLight {
+  fill: var(--scene-chair-light);
+  opacity: 0.62;
+}
+
+.chairArm {
+  fill: var(--scene-chair-dark);
+}
+
+.chairSeat {
+  fill: var(--scene-chair);
+}
+
+.cushion {
+  fill: var(--scene-cushion);
+}
+
+.blanket {
+  fill: var(--scene-blanket);
+}
+
+.blanketStripe {
+  fill: none;
+  stroke: var(--scene-blanket-stripe);
+  stroke-width: 4;
+  stroke-linecap: round;
+  opacity: 0.8;
+}
+
+.catTail,
+.catLine {
+  stroke: var(--scene-cat-line);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+
+.sleepZ {
+  stroke: var(--scene-cat-line);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+
+.catBody,
+.catHead,
+.catEar {
+  fill: var(--scene-cat);
+}
+
+.catEarInner {
+  fill: var(--scene-cat-light);
+}
+
+.catNose {
+  fill: var(--scene-cat-nose);
+}
+
+.lampGlow {
+  fill: var(--scene-lamp-glow);
+  opacity: 0.28;
+  filter: blur(18px);
+}
+
+.lampBase,
+.lampPole {
+  fill: var(--scene-lamp-pole);
+}
+
+.lampShade {
+  fill: var(--scene-lamp);
+}
+
+.lampTop {
+  fill: var(--scene-lamp-top);
+  opacity: 0.9;
+}
+
+.tableBase,
+.tableStem,
+.tableTop {
+  fill: var(--scene-table);
+}
+
+.mug {
+  fill: var(--scene-mug);
+}
+
+.mugHandle {
+  stroke: var(--scene-mug);
+  fill: none;
+}
+
+.steam {
+  stroke: var(--scene-steam);
+  fill: none;
+}
+
+@media (max-width: 700px) {
+  .scene {
+    top: 12rem;
+    right: -190px;
+    width: 470px;
+    opacity: 0.2;
+  }
+
+  :global([data-theme='dark']) .scene {
+    opacity: 0.34;
+  }
+
+  .wallpaperStory {
+    opacity: 0.2;
+  }
+
+  :global([data-theme='dark']) .wallpaperStory {
+    opacity: 0.36;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene,
+  .nightOnly,
+  .dayOnly,
+  .wallpaperStory {
+    transition: none;
+  }
+}

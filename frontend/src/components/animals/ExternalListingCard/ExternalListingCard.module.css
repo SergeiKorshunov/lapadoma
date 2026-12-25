@@ -1,0 +1,262 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 30px;
+}
+
+.media {
+  position: relative;
+  flex: none;
+  overflow: hidden;
+  aspect-ratio: 5 / 4;
+  background: var(--color-bg-deep);
+}
+
+.mediaLink {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 520ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.card:hover .image {
+  transform: scale(1.045);
+}
+
+.sourceBadge {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 1;
+}
+
+.arrow {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--color-floating-border);
+  background: var(--color-floating-surface);
+  box-shadow: 0 8px 18px var(--color-primary-shadow);
+  color: var(--color-ink);
+  transition:
+    background-color var(--transition),
+    color var(--transition),
+    transform var(--transition);
+}
+
+.arrow svg {
+  width: 17px;
+  height: 17px;
+  stroke-width: 2.2;
+}
+
+.card:hover .arrow {
+  background: var(--color-primary-fill);
+  color: var(--color-on-primary-fill);
+  transform: rotate(6deg);
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px 22px 22px;
+}
+
+.heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.titleGroup {
+  min-width: 0;
+  flex: 1 1 180px;
+}
+
+.name {
+  font-size: clamp(1.16rem, 1.7vw, 1.36rem);
+  letter-spacing: -0.04em;
+  line-height: 1.18;
+}
+
+.name a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.name a:hover {
+  color: var(--color-primary);
+}
+
+.breed {
+  margin-top: 5px;
+  color: var(--color-ink-soft);
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.price {
+  flex: none;
+  margin-left: auto;
+  padding: 6px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  font-size: 0.72rem;
+  font-weight: 800;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px 14px;
+  color: var(--color-ink-soft);
+  font-size: 0.79rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.meta li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.meta svg {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  color: var(--color-accent-dark);
+  stroke-width: 2;
+}
+
+.description {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 0;
+  color: var(--color-ink-soft);
+  font-size: 0.82rem;
+  line-height: 1.55;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.facts li {
+  padding: 5px 8px;
+  border-radius: 8px;
+  background: var(--color-bg);
+  color: var(--color-ink-soft);
+  font-size: 0.67rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.contactRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 13px;
+  border-top: 1px solid var(--color-line);
+}
+
+.contactInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  color: var(--color-ink-soft);
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.seller,
+.profileLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.profileLink {
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.profileLink:hover {
+  text-decoration: underline;
+}
+
+.seller svg,
+.profileLink svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  stroke-width: 2;
+}
+
+.sourceLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 11px;
+  border-radius: var(--radius-pill);
+  background: var(--color-primary-dark);
+  color: var(--color-on-primary-fill);
+  font-size: 0.71rem;
+  font-weight: 800;
+  line-height: 1.2;
+  text-decoration: none;
+  transition:
+    background-color var(--transition),
+    color var(--transition);
+}
+
+.sourceLink:hover {
+  background: var(--color-primary-fill);
+}
+
+.sourceLink svg {
+  width: 14px;
+  height: 14px;
+  stroke-width: 2.2;
+}
+
+@media (max-width: 480px) {
+  .body {
+    padding: 18px 18px 20px;
+  }
+}

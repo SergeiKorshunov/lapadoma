@@ -1,0 +1,216 @@
+.page {
+  padding-top: clamp(28px, 4vw, 48px);
+}
+
+.card {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  min-height: 680px;
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  border-radius: 38px;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-md);
+}
+
+.visual {
+  position: relative;
+  overflow: hidden;
+  min-height: 100%;
+  background: var(--color-bg-deep);
+}
+
+.image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    var(--color-auth-overlay-start) 0%,
+    var(--color-auth-overlay-mid) 42%,
+    var(--color-auth-overlay-end) 100%
+  );
+}
+
+.brandBadge {
+  position: absolute;
+  z-index: 1;
+  top: 24px;
+  left: 24px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 13px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-floating-border);
+  background: var(--color-floating-surface);
+  box-shadow: 0 8px 18px var(--color-primary-shadow);
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.brandBadge svg {
+  width: 15px;
+  height: 15px;
+  color: var(--color-primary);
+  stroke-width: 2.2;
+}
+
+.quoteWrap {
+  position: absolute;
+  z-index: 1;
+  right: clamp(22px, 3vw, 36px);
+  bottom: clamp(24px, 4vw, 40px);
+  left: clamp(22px, 3vw, 36px);
+}
+
+.quoteMark {
+  display: block;
+  height: 34px;
+  color: var(--color-accent);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 5rem;
+  line-height: 1;
+}
+
+.quote {
+  margin: 0;
+  color: #fffaf2;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2.1vw, 1.85rem);
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  line-height: 1.42;
+  text-wrap: balance;
+}
+
+.quoteCaption {
+  margin-top: 16px;
+  color: rgb(246 240 228 / 62%);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.content {
+  display: flex;
+  align-items: center;
+  padding: clamp(28px, 5vw, 56px) clamp(24px, 5vw, 64px);
+}
+
+.contentInner {
+  width: 100%;
+  max-width: 420px;
+  margin-inline: auto;
+}
+
+.kicker {
+  color: var(--color-accent-ink);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.title {
+  margin-top: 10px;
+  font-size: clamp(1.75rem, 2.6vw, 2.2rem);
+  letter-spacing: -0.05em;
+  line-height: 1.14;
+}
+
+.subtitle {
+  margin-top: 12px;
+  color: var(--color-ink-soft);
+  font-size: 0.92rem;
+  line-height: 1.65;
+}
+
+.formWrap {
+  margin-top: 26px;
+}
+
+@media (max-width: 900px) {
+  .card {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  .visual {
+    min-height: 230px;
+  }
+
+  .image {
+    object-position: center 30%;
+  }
+
+  .quoteMark {
+    display: none;
+  }
+
+  .quote {
+    max-width: 26ch;
+    font-size: 1.2rem;
+  }
+
+  .quoteCaption {
+    display: none;
+  }
+
+  .quoteWrap {
+    bottom: 22px;
+  }
+
+  .content {
+    padding: 32px clamp(22px, 7vw, 56px) 40px;
+  }
+
+  .contentInner {
+    max-width: 480px;
+  }
+}
+
+@media (max-width: 560px) {
+  .card {
+    border-radius: 28px;
+  }
+
+  .visual {
+    min-height: 185px;
+  }
+
+  .brandBadge {
+    top: 16px;
+    left: 16px;
+  }
+
+  .quoteWrap {
+    right: 18px;
+    bottom: 16px;
+    left: 18px;
+  }
+
+  .quote {
+    font-size: 1.02rem;
+  }
+
+  .content {
+    padding: 26px 20px 30px;
+  }
+}

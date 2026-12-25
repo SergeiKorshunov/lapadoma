@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 720" role="img" aria-label="Портрет куратора Марина">
+  <defs>
+    <linearGradient id="marina-bg" x1="0" y1="0" x2="900" y2="720" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F4ECFA"/>
+      <stop offset="1" stop-color="#E9DDF5"/>
+    </linearGradient>
+    <linearGradient id="marina-skin" x1="320" y1="190" x2="590" y2="510" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F8D3B6"/>
+      <stop offset=".55" stop-color="#EFC1A0"/>
+      <stop offset="1" stop-color="#DAA381"/>
+    </linearGradient>
+    <linearGradient id="marina-hair" x1="280" y1="140" x2="650" y2="640" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#4A352C"/>
+      <stop offset=".5" stop-color="#36241F"/>
+      <stop offset="1" stop-color="#281A17"/>
+    </linearGradient>
+    <linearGradient id="marina-top" x1="230" y1="560" x2="690" y2="720" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8758B0"/>
+      <stop offset=".6" stop-color="#7748A0"/>
+      <stop offset="1" stop-color="#663B8E"/>
+    </linearGradient>
+    <radialGradient id="marina-blush" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#E58B79" stop-opacity=".3"/>
+      <stop offset="1" stop-color="#E58B79" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="900" height="720" fill="url(#marina-bg)"/>
+  <circle cx="454" cy="380" r="296" fill="#E0D0F0"/>
+  <circle cx="454" cy="380" r="321" fill="none" stroke="#FFF9F0" stroke-width="3" stroke-dasharray="1 17" stroke-linecap="round" opacity=".65"/>
+
+  <g transform="translate(128 610) scale(1.15)" fill="#7B4CA3" opacity="0.18">
+    <ellipse cx="-22" cy="-18" rx="9" ry="13" transform="rotate(-20 -22 -18)"/>
+    <ellipse cx="-7" cy="-30" rx="9" ry="14"/>
+    <ellipse cx="10" cy="-29" rx="9" ry="14" transform="rotate(8 10 -29)"/>
+    <ellipse cx="24" cy="-15" rx="9" ry="13" transform="rotate(22 24 -15)"/>
+    <path d="M -23 6 C -23 -10 -10 -20 0 -20 C 12 -20 25 -9 25 6 C 25 23 12 26 3 22 C -8 26 -23 22 -23 6 Z"/>
+  </g>
+  <path d="M 760 576 C 763.84 592.32 767.68 596.16 784 600 C 767.68 603.84 763.84 607.68 760 624 C 756.16 607.68 752.32 603.84 736 600 C 752.32 596.16 756.16 592.32 760 576 Z" fill="#FFF9F0" opacity="0.8"/>
+  <path d="M 138 153 C 140.72 164.56 143.44 167.28 155 170 C 143.44 172.72 140.72 175.44 138 187 C 135.28 175.44 132.56 172.72 121 170 C 132.56 167.28 135.28 164.56 138 153 Z" fill="#7B4CA3" opacity="0.4"/>
+  <ellipse cx="450" cy="656" rx="270" ry="62" fill="#3B2A2B" opacity=".12"/>
+
+  <!-- Объём волос за головой и плечами -->
+  <path d="M 448 108 C 580 108 652 214 632 356 C 622 430 642 488 656 548 C 670 608 636 652 586 644 C 550 638 536 594 520 560 L 380 560 C 364 594 350 638 314 644 C 264 652 230 608 244 548 C 258 488 278 430 268 356 C 248 214 320 108 448 108 Z" fill="url(#marina-hair)"/>
+  <path d="M 274 360 C 264 482 244 560 260 616 C 270 630 288 634 300 622 C 286 540 300 438 312 350 Z" fill="#2C1D19" opacity=".55"/>
+  <path d="M 624 356 C 636 470 650 552 634 614 C 624 630 604 632 592 620 C 610 536 598 436 586 350 Z" fill="#251713" opacity=".55"/>
+
+  <!-- Шея и свитер -->
+  <path d="M 404 438 H 496 V 586 C 476 604 424 604 404 586 Z" fill="url(#marina-skin)"/>
+  <path d="M 404 468 C 420 496 480 496 496 468 C 488 502 412 502 404 468 Z" fill="#C68E70" opacity=".38"/>
+  <path d="M 180 720 C 200 622 310 562 450 552 C 590 562 700 622 720 720 Z" fill="url(#marina-top)"/>
+  <path d="M 392 552 C 412 590 432 614 450 630 C 468 614 488 590 508 552 C 474 570 426 570 392 552 Z" fill="#F2E6FA"/>
+  <path d="M 392 552 C 412 590 432 614 450 630 C 468 614 488 590 508 552" fill="none" stroke="#E1CDEF" stroke-width="5" opacity=".8"/>
+  <path d="M 282 638 C 300 674 320 700 332 720 M 618 638 C 600 674 580 700 568 720" fill="none" stroke="#5A3480" stroke-width="7" stroke-linecap="round" opacity=".35"/>
+
+  <!-- Лицо -->
+  <path d="M 450 166 C 528 166 572 212 578 286 C 586 360 558 432 512 468 C 492 484 478 490 450 490 C 422 490 408 484 388 468 C 342 432 314 360 322 286 C 328 212 372 166 450 166 Z" fill="url(#marina-skin)"/>
+  <path d="M 450 168 C 520 168 560 206 570 272 C 562 236 532 206 490 198 C 452 192 412 204 380 232 C 350 258 334 282 324 320 C 318 248 362 176 450 168 Z" fill="#C89273" opacity=".22"/>
+  <ellipse cx="358" cy="398" rx="38" ry="26" fill="url(#marina-blush)"/>
+  <ellipse cx="542" cy="398" rx="38" ry="26" fill="url(#marina-blush)"/>
+
+  <!-- Передние пряди -->
+  <path d="M 318 288 C 292 218 342 154 426 138 C 504 122 564 162 588 246 C 594 266 596 284 592 300 C 574 268 558 238 532 218 C 498 192 448 190 414 208 C 376 228 346 260 334 304 Z" fill="url(#marina-hair)"/>
+
+  <!-- Брови, глаза, нос и улыбка -->
+  <path d="M 356 313 C 373 299 400 293 425 302 C 407 299 381 305 363 318 Z" fill="#48342B" opacity=".87"/>
+  <path d="M 475 302 C 500 293 527 299 544 313 C 525 305 499 299 478 309 Z" fill="#48342B" opacity=".87"/>
+  <path d="M 368 334 C 378 322 399 320 416 333 C 402 343 380 345 368 334 Z" fill="#FDF7F0"/>
+  <path d="M 484 333 C 501 320 522 322 532 334 C 520 345 498 343 484 333 Z" fill="#FDF7F0"/>
+  <circle cx="394" cy="332" r="9.5" fill="#6C4B37"/>
+  <circle cx="507" cy="332" r="9.5" fill="#6C4B37"/>
+  <circle cx="394" cy="332" r="4.5" fill="#2A1D18"/>
+  <circle cx="507" cy="332" r="4.5" fill="#2A1D18"/>
+  <circle cx="391" cy="329" r="2.7" fill="#FFF9F0" opacity=".9"/>
+  <circle cx="504" cy="329" r="2.7" fill="#FFF9F0" opacity=".9"/>
+  <path d="M 364 331 C 376 318 399 316 418 328" fill="none" stroke="#2C1E19" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M 482 328 C 501 316 524 318 536 331" fill="none" stroke="#2C1E19" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M 373 340 C 386 345 402 344 414 338" fill="none" stroke="#C58F70" stroke-width="2.2" stroke-linecap="round" opacity=".6"/>
+  <path d="M 486 338 C 499 344 515 345 528 340" fill="none" stroke="#C58F70" stroke-width="2.2" stroke-linecap="round" opacity=".6"/>
+  <path d="M 448 345 C 452 370 460 394 457 412" fill="none" stroke="#DCA585" stroke-width="4" stroke-linecap="round" opacity=".35"/>
+  <path d="M 436 414 C 441 423 451 428 462 421" fill="none" stroke="#C38A6D" stroke-width="3.6" stroke-linecap="round" opacity=".75"/>
+  <path d="M 442 412 C 445 406 450 405 454 411 C 457 416 452 420 445 420 Z" fill="#E4A88A" opacity=".35"/>
+  <path d="M 401 448 C 425 456 475 456 499 448 C 479 468 421 468 401 448 Z" fill="#BE746C"/>
+  <path d="M 409 450 C 429 441 447 445 450 450 C 453 445 471 441 491 450 C 471 460 429 460 409 450 Z" fill="#C78178"/>
+  <path d="M 403 448 C 425 451 447 456 450 458 C 453 456 475 451 497 448" fill="none" stroke="#97544F" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M 394 441 C 384 447 376 454 372 464 M 506 441 C 516 447 524 454 528 464" fill="none" stroke="#D6A080" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+
+  <path d="M 388 484 C 414 494 486 494 512 484" fill="none" stroke="#D49A7A" stroke-width="4" stroke-linecap="round" opacity=".25"/>
+</svg>

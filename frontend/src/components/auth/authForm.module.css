@@ -1,0 +1,137 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+
+.sessionNote {
+  color: var(--color-ink-faint);
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.helpLink {
+  color: var(--color-primary);
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.4;
+  transition: color var(--transition);
+}
+
+.helpLink:hover {
+  color: var(--color-accent-ink);
+}
+
+.submit {
+  margin-top: 4px;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 22px 0 16px;
+  color: var(--color-ink-faint);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.divider::before,
+.divider::after {
+  flex: 1;
+  height: 1px;
+  background: var(--color-line);
+  content: '';
+}
+
+.footnote {
+  margin-top: 18px;
+  color: var(--color-ink-soft);
+  font-size: 0.8rem;
+  line-height: 1.55;
+  text-align: center;
+}
+
+.footnoteLink {
+  color: var(--color-primary);
+  font-weight: 700;
+  transition: color var(--transition);
+}
+
+.footnoteLink:hover {
+  color: var(--color-accent-ink);
+}
+
+.formError {
+  padding: 11px 13px;
+  border: 1px solid rgb(180 74 63 / 22%);
+  border-radius: 14px;
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.demoBox {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  margin-top: 16px;
+  padding: 11px 13px;
+  border: 1px dashed var(--color-line-strong);
+  border-radius: 16px;
+  background: var(--color-surface-soft);
+}
+
+.demoLabel {
+  color: var(--color-ink-faint);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.demoCredentials {
+  margin-top: 3px;
+  overflow-wrap: anywhere;
+  color: var(--color-ink);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.demoCredentials code {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.74rem;
+}
+
+.demoFill {
+  flex: none;
+  color: var(--color-primary);
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color var(--transition);
+}
+
+.demoFill:hover {
+  color: var(--color-accent-ink);
+}

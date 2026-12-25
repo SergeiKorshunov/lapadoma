@@ -1,0 +1,56 @@
+import { createBrowserRouter } from 'react-router-dom';
+import { Layout } from '@/components/layout/Layout/Layout';
+import { PrivateRoute } from '@/components/routing/PrivateRoute/PrivateRoute';
+import { HomePage } from '@/pages/HomePage/HomePage';
+import { AnimalPage } from '@/pages/AnimalPage/AnimalPage';
+import { CuratorsPage } from '@/pages/CuratorsPage/CuratorsPage';
+import { MapPage } from '@/pages/MapPage/MapPage';
+import { LoginPage } from '@/pages/LoginPage/LoginPage';
+import { RegisterPage } from '@/pages/RegisterPage/RegisterPage';
+import { AccountPage } from '@/pages/AccountPage/AccountPage';
+import { AddAnimalPage } from '@/pages/AddAnimalPage/AddAnimalPage';
+import { EditAnimalPage } from '@/pages/EditAnimalPage/EditAnimalPage';
+import { NotFoundPage } from '@/pages/NotFoundPage/NotFoundPage';
+
+/**
+ * Все маршруты собраны в одном месте (React Router v7, data router).
+ *
+ * Публичные:
+ *   /                        — главная со списком, фильтрами и пагинацией
+ *   /animals/:animalId        — страница одного питомца
+ *   /curators                 — три куратора приюта
+ *   /map                      — карта животных и объявлений по городам Крыма
+ *   /login, /register         — вход и регистрация
+ *
+ * Приватные (обёрнуты PrivateRoute):
+ *   /account                        — личный кабинет
+ *   /account/animals/new            — добавление питомца
+ *   /account/animals/:animalId/edit — редактирование своего объявления
+ *
+ * Приватный родительский маршрут без path нужен только для проверки доступа:
+ * его дети рендерятся через <Outlet />, если пользователь авторизован.
+ */
+export const router = createBrowserRouter([
+  {
+    element: <Layout />,
+    children: [
+      { index: true, element: <HomePage /> },
+      { path: 'animals/:animalId', element: <AnimalPage /> },
+      { path: 'curators', element: <CuratorsPage /> },
+      { path: 'map', element: <MapPage /> },
+      { path: 'login', element: <LoginPage /> },
+      { path: 'register', element: <RegisterPage /> },
+
+      {
+        element: <PrivateRoute />,
+        children: [
+          { path: 'account', element: <AccountPage /> },
+          { path: 'account/animals/new', element: <AddAnimalPage /> },
+          { path: 'account/animals/:animalId/edit', element: <EditAnimalPage /> },
+        ],
+      },
+
+      { path: '*', element: <NotFoundPage /> },
+    ],
+  },
+]);

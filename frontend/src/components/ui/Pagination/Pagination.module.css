@@ -1,0 +1,67 @@
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.arrow,
+.page {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 15px;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    transform var(--transition),
+    border-color var(--transition),
+    background-color var(--transition),
+    color var(--transition),
+    box-shadow var(--transition);
+}
+
+.arrow:hover:not(:disabled),
+.page:hover:not(.active) {
+  border-color: var(--color-primary);
+  background: var(--color-surface-soft);
+  transform: translateY(-2px);
+}
+
+.arrow svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 2.2;
+}
+
+.arrow:disabled {
+  cursor: not-allowed;
+  opacity: 0.35;
+}
+
+.pages {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.active {
+  border-color: var(--color-primary-fill);
+  background: var(--color-primary-fill);
+  box-shadow: 0 9px 18px var(--color-primary-shadow);
+  color: var(--color-on-primary-fill);
+}
+
+.active:hover {
+  transform: none;
+}

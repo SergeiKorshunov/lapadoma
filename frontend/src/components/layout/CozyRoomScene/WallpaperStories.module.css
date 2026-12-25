@@ -1,0 +1,277 @@
+.story {
+  display: block;
+  height: auto;
+  overflow: visible;
+}
+
+.shadow {
+  fill: var(--story-shadow);
+  opacity: 0.55;
+}
+
+.cat {
+  fill: var(--story-cat);
+}
+
+.catLight {
+  fill: var(--story-cat-light);
+}
+
+.catGray {
+  fill: var(--story-cat-gray);
+}
+
+.catGrayLight {
+  fill: var(--story-cat-gray-light);
+}
+
+.catEye,
+.dogEye,
+.personEye {
+  fill: var(--story-cat-line);
+}
+
+.dogEye {
+  fill: var(--story-dog-line);
+}
+
+.personEye {
+  fill: var(--story-line);
+}
+
+.eyeWhite {
+  fill: var(--story-eye);
+}
+
+.catTail,
+.catGrayTail,
+.dogTail,
+.dogLeg {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.catTail {
+  stroke: var(--story-cat);
+}
+
+.catGrayTail {
+  stroke: var(--story-cat-gray);
+}
+
+.catPaw {
+  fill: none;
+  stroke: var(--story-cat);
+  stroke-linecap: round;
+}
+
+.catLine {
+  fill: none;
+  stroke: var(--story-cat-line);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.catGrayLine {
+  fill: none;
+  stroke: var(--story-cat-gray-line);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.catNose {
+  fill: var(--story-cat-nose);
+}
+
+.dog {
+  fill: var(--story-dog);
+}
+
+.dogLight {
+  fill: var(--story-dog-light);
+}
+
+.dogDark {
+  fill: var(--story-dog-dark);
+}
+
+.dogTail,
+.dogLeg {
+  stroke: var(--story-dog);
+}
+
+.dogLine {
+  fill: none;
+  stroke: var(--story-dog-line);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.dogNose {
+  fill: var(--story-dog-nose);
+}
+
+.tongue {
+  fill: var(--story-tongue);
+}
+
+.personSkin {
+  fill: var(--story-person-skin);
+}
+
+.personSkinDark {
+  fill: var(--story-person-skin-dark);
+}
+
+.personHair {
+  fill: var(--story-person-hair);
+}
+
+.personHairStroke {
+  fill: none;
+  stroke: var(--story-person-hair);
+  stroke-linecap: round;
+}
+
+.personTop {
+  fill: var(--story-person-top);
+}
+
+.personTopAlt {
+  fill: var(--story-person-top-alt);
+}
+
+.personTopDark {
+  fill: var(--story-person-top-dark);
+}
+
+.personTopAltDark {
+  fill: var(--story-person-top-alt-dark);
+}
+
+.personPants {
+  fill: var(--story-person-pants);
+}
+
+.personPantsDark {
+  fill: var(--story-person-pants-dark);
+}
+
+.personPantsLine {
+  fill: none;
+  stroke: var(--story-person-pants-dark);
+  stroke-linecap: round;
+}
+
+.personSleeve,
+.personSleeveAlt {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.personSleeve {
+  stroke: var(--story-person-top);
+}
+
+.personSleeveAlt {
+  stroke: var(--story-person-top-alt);
+}
+
+.personFinger {
+  fill: none;
+  stroke: var(--story-person-skin);
+  stroke-linecap: round;
+}
+
+.personFingerLine {
+  fill: none;
+  stroke: var(--story-person-skin-dark);
+  stroke-linecap: round;
+  opacity: 0.4;
+}
+
+.personLine {
+  fill: none;
+  stroke: var(--story-line);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.yarn {
+  fill: var(--story-yarn);
+}
+
+.yarnLine {
+  fill: none;
+  stroke: var(--story-yarn-dark);
+  stroke-linecap: round;
+}
+
+.frisbee {
+  fill: var(--story-frisbee);
+}
+
+.frisbeeDark {
+  fill: var(--story-frisbee-dark);
+}
+
+.trunk {
+  fill: var(--story-branch);
+}
+
+.branch,
+.branchDark {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.branch {
+  stroke: var(--story-branch);
+}
+
+.branchDark {
+  stroke: var(--story-branch-dark);
+}
+
+.leaf {
+  fill: var(--story-leaf);
+}
+
+.leafDark {
+  fill: var(--story-leaf-dark);
+}
+
+.bowl {
+  fill: var(--story-bowl);
+}
+
+.bowlDark {
+  fill: var(--story-bowl-dark);
+}
+
+.food {
+  fill: var(--story-food);
+}
+
+.foodDark {
+  fill: var(--story-food-dark);
+}
+
+.heart,
+.spark {
+  fill: var(--story-heart);
+}
+
+.spark {
+  fill: var(--story-motion);
+}
+
+.motion {
+  fill: none;
+  stroke: var(--story-motion);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

@@ -1,0 +1,102 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.wrapper {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  cursor: pointer;
+}
+
+.input {
+  position: absolute;
+  top: 2px;
+  left: 0;
+  width: 21px;
+  height: 21px;
+  margin: 0;
+  cursor: pointer;
+  opacity: 0;
+}
+
+.box {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 21px;
+  height: 21px;
+  margin-top: 2px;
+  border: 1.5px solid var(--color-line-strong);
+  border-radius: 7px;
+  background: var(--color-surface);
+  transition:
+    background-color var(--transition),
+    border-color var(--transition),
+    box-shadow var(--transition);
+}
+
+.icon {
+  width: 14px;
+  height: 14px;
+  color: var(--color-on-primary-fill);
+  opacity: 0;
+  stroke-width: 3;
+  transition: opacity var(--transition);
+}
+
+.input:checked + .box {
+  border-color: var(--color-primary-fill);
+  background: var(--color-primary-fill);
+}
+
+.input:checked + .box .icon {
+  opacity: 1;
+}
+
+.input:focus-visible + .box {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+.input:disabled + .box {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.input:disabled ~ .text {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.label {
+  color: var(--color-ink);
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.description {
+  color: var(--color-ink-faint);
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+.error {
+  margin-left: 32px;
+  color: var(--color-danger);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.45;
+}

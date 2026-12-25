@@ -1,0 +1,62 @@
+.toggle {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 14px;
+  background: var(--color-surface);
+  color: var(--color-ink-soft);
+  cursor: pointer;
+  transition:
+    border-color var(--transition),
+    background-color var(--transition),
+    color var(--transition),
+    transform var(--transition);
+}
+
+.toggle:hover {
+  border-color: var(--color-primary);
+  background: var(--color-button-secondary-hover);
+  color: var(--color-primary);
+}
+
+.toggle:active {
+  transform: scale(0.95);
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+}
+
+.icon svg {
+  width: 19px;
+  height: 19px;
+  stroke-width: 2;
+  transition: transform var(--transition);
+}
+
+.toggle:hover .icon svg {
+  transform: rotate(-12deg) scale(1.05);
+}
+
+/* В ночном режиме кнопка сама становится маленьким тёплым огоньком. */
+:global([data-theme='dark']) .toggle {
+  border-color: transparent;
+  background: var(--color-accent-soft);
+  color: var(--color-accent-ink);
+}
+
+:global([data-theme='dark']) .toggle:hover {
+  background: var(--color-accent);
+  color: var(--color-on-accent-fill);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .icon svg,
+  .toggle {
+    transition: none;
+  }
+}

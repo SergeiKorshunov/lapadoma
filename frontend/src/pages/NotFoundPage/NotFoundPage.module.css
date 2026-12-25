@@ -1,0 +1,122 @@
+.page {
+  padding-top: clamp(44px, 7vw, 88px);
+  padding-bottom: 10px;
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 700px;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(100%, 340px);
+  aspect-ratio: 1.25 / 1;
+  margin-bottom: 22px;
+}
+
+.art::before {
+  position: absolute;
+  inset: 0;
+  border-radius: 48% 52% 44% 56% / 55% 45% 55% 45%;
+  background: var(--color-sun-soft);
+  content: '';
+  transform: rotate(-4deg);
+}
+
+.code {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  color: var(--color-hover-tint);
+  font-family: var(--font-display);
+  font-size: clamp(4.6rem, 12vw, 7.6rem);
+  font-weight: 600;
+  letter-spacing: -0.08em;
+  line-height: 1;
+  white-space: nowrap;
+  transform: translate(-50%, -50%);
+}
+
+.paw {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+  border-radius: 32px;
+  background: var(--color-primary-fill);
+  box-shadow: var(--shadow-md);
+  color: var(--color-on-primary-fill);
+  transform: rotate(-8deg);
+}
+
+.paw svg {
+  width: 42px;
+  height: 42px;
+  stroke-width: 2;
+}
+
+.kicker {
+  color: var(--color-accent-ink);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.title {
+  margin-top: 10px;
+  font-size: clamp(2rem, 4vw, 3rem);
+  letter-spacing: -0.05em;
+  line-height: 1.1;
+}
+
+.text {
+  max-width: 52ch;
+  margin-top: 16px;
+  color: var(--color-ink-soft);
+  font-size: 0.96rem;
+  line-height: 1.75;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+@media (max-width: 560px) {
+  .art {
+    width: min(100%, 280px);
+  }
+
+  .paw {
+    width: 80px;
+    height: 80px;
+    border-radius: 26px;
+  }
+
+  .paw svg {
+    width: 34px;
+    height: 34px;
+  }
+
+  .actions {
+    width: 100%;
+  }
+
+  .actions > * {
+    flex: 1 1 100%;
+  }
+}

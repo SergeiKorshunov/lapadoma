@@ -1,0 +1,30 @@
+{
+  "name": "lapadoma-server",
+  "private": true,
+  "version": "0.4.0",
+  "type": "module",
+  "description": "Backend для учебного проекта «ЛапаДома»: Express + MongoDB + JWT + импорт объявлений Авито через Apify",
+  "main": "src/server.js",
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js",
+    "seed": "node src/seed/runSeed.js",
+    "seed:reset": "node src/seed/runSeed.js --reset",
+    "avito:sync": "node src/scripts/syncAvito.js",
+    "avito:sync:fixture": "node src/scripts/syncAvito.js --provider=fixture",
+    "avito:sync:apify": "node src/scripts/syncAvito.js --provider=apify",
+    "avito:queries": "node src/scripts/printAvitoQueries.js"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
+    "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^9.13.6",
+    "node-cron": "^4.6.1"
+  }
+}

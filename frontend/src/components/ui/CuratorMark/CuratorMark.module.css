@@ -1,0 +1,71 @@
+.mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  padding: 5px 11px 5px 5px;
+  border-radius: var(--radius-pill);
+  background: var(--curator-soft);
+  color: var(--curator-ink);
+  line-height: 1;
+}
+
+.hand {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--curator-color);
+  color: #fffaf2;
+}
+
+.hand svg {
+  width: 15px;
+  height: 15px;
+  stroke-width: 2;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.prefix {
+  color: var(--curator-ink);
+  font-size: 0.52rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.name {
+  overflow: hidden;
+  max-width: 14ch;
+  color: var(--curator-ink);
+  font-size: 0.76rem;
+  font-weight: 700;
+  line-height: 1.1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.iconOnly {
+  padding: 3px;
+  border-radius: 16px;
+}
+
+.iconOnly .hand {
+  width: 36px;
+  height: 36px;
+  border-radius: 13px;
+}
+
+.iconOnly .hand svg {
+  width: 19px;
+  height: 19px;
+}
