@@ -8,6 +8,7 @@ export default defineConfig({
     alias: {
       "@": fileURLToPath(new URL("./src", import.meta.url)),
     },
+    base: "/lapadoma/",
   },
   server: {
     host: "0.0.0.0", // доступ к сайту с других устройств в локальной сети и для проверки темы, обоев и портретов на телефоне
