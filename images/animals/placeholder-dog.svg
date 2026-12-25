@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 720" role="img" aria-label="Фото скоро появится">
+  <rect width="900" height="720" fill="#F4EEE4"/>
+  <circle cx="450" cy="360" r="270" fill="#D8E7DF"/>
+  <circle cx="450" cy="360" r="298" fill="none" stroke="#FFF9F0" stroke-width="3" stroke-dasharray="1 17" stroke-linecap="round"/>
+  <path d="M 298 270 C 220 250 170 330 190 460 C 202 535 255 545 300 475 Z" fill="#4F7A66" opacity=".45"/><path d="M 602 270 C 680 250 730 330 710 460 C 698 535 645 545 600 475 Z" fill="#4F7A66" opacity=".45"/>
+  <g transform="translate(450 360) scale(4.7)" fill="#4F7A66">
+    <ellipse cx="-22" cy="-18" rx="9" ry="13" transform="rotate(-20 -22 -18)"/>
+    <ellipse cx="-7" cy="-30" rx="9" ry="14"/>
+    <ellipse cx="10" cy="-29" rx="9" ry="14" transform="rotate(8 10 -29)"/>
+    <ellipse cx="24" cy="-15" rx="9" ry="13" transform="rotate(22 24 -15)"/>
+    <path d="M -23 6 C -23 -10 -10 -20 0 -20 C 12 -20 25 -9 25 6 C 25 23 12 26 3 22 C -8 26 -23 22 -23 6 Z"/>
+  </g>
+  <text x="450" y="678" text-anchor="middle" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#4F7A66" opacity=".8">Фото скоро появится</text>
+</svg>

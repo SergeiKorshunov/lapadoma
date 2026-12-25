@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 720" role="img" aria-label="Портрет куратора Надежда">
+  <defs>
+    <linearGradient id="nad-bg" x1="0" y1="0" x2="900" y2="720" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FDF2EF"/>
+      <stop offset="1" stop-color="#F7E3DD"/>
+    </linearGradient>
+    <linearGradient id="nad-skin" x1="320" y1="180" x2="590" y2="510" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FBDFC8"/>
+      <stop offset=".55" stop-color="#F1C9AE"/>
+      <stop offset="1" stop-color="#DCA98B"/>
+    </linearGradient>
+    <linearGradient id="nad-hair" x1="280" y1="130" x2="650" y2="560" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8A4E37"/>
+      <stop offset=".5" stop-color="#703F2D"/>
+      <stop offset="1" stop-color="#5A3024"/>
+    </linearGradient>
+    <linearGradient id="nad-top" x1="230" y1="560" x2="690" y2="720" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#C04640"/>
+      <stop offset=".6" stop-color="#B33A36"/>
+      <stop offset="1" stop-color="#9D302E"/>
+    </linearGradient>
+    <radialGradient id="nad-blush" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#E3917F" stop-opacity=".32"/>
+      <stop offset="1" stop-color="#E3917F" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="900" height="720" fill="url(#nad-bg)"/>
+  <circle cx="454" cy="380" r="296" fill="#EFC8C2"/>
+  <circle cx="454" cy="380" r="321" fill="none" stroke="#FFF9F0" stroke-width="3" stroke-dasharray="1 17" stroke-linecap="round" opacity=".7"/>
+
+  <g transform="translate(128 610) scale(1.15)" fill="#B33A36" opacity="0.18">
+    <ellipse cx="-22" cy="-18" rx="9" ry="13" transform="rotate(-20 -22 -18)"/>
+    <ellipse cx="-7" cy="-30" rx="9" ry="14"/>
+    <ellipse cx="10" cy="-29" rx="9" ry="14" transform="rotate(8 10 -29)"/>
+    <ellipse cx="24" cy="-15" rx="9" ry="13" transform="rotate(22 24 -15)"/>
+    <path d="M -23 6 C -23 -10 -10 -20 0 -20 C 12 -20 25 -9 25 6 C 25 23 12 26 3 22 C -8 26 -23 22 -23 6 Z"/>
+  </g>
+  <path d="M 760 576 C 763.84 592.32 767.68 596.16 784 600 C 767.68 603.84 763.84 607.68 760 624 C 756.16 607.68 752.32 603.84 736 600 C 752.32 596.16 756.16 592.32 760 576 Z" fill="#FFF9F0" opacity="0.8"/>
+  <path d="M 138 153 C 140.72 164.56 143.44 167.28 155 170 C 143.44 172.72 140.72 175.44 138 187 C 135.28 175.44 132.56 172.72 121 170 C 132.56 167.28 135.28 164.56 138 153 Z" fill="#B33A36" opacity="0.4"/>
+  <ellipse cx="450" cy="656" rx="270" ry="62" fill="#7B4035" opacity=".12"/>
+
+  <!-- Каре до плеч -->
+  <path d="M 452 114 C 572 114 636 194 632 318 C 630 392 650 462 630 508 C 610 545 566 548 540 528 C 526 518 520 496 512 476 L 388 476 C 380 496 374 518 360 528 C 334 548 290 545 270 508 C 250 462 270 392 268 318 C 264 194 332 114 452 114 Z" fill="url(#nad-hair)"/>
+  <path d="M 272 334 C 260 418 258 486 278 530 C 288 548 308 554 322 540 C 302 510 294 462 300 402 Z" fill="#4B2A20" opacity=".55"/>
+  <path d="M 632 334 C 644 418 646 486 626 530 C 616 548 596 554 582 540 C 602 510 610 462 604 402 Z" fill="#4A2A20" opacity=".55"/>
+
+  <!-- Шея и свитер -->
+  <path d="M 404 438 H 496 V 586 C 476 604 424 604 404 586 Z" fill="url(#nad-skin)"/>
+  <path d="M 404 466 C 420 495 480 495 496 466 C 488 502 412 502 404 466 Z" fill="#C58F72" opacity=".35"/>
+  <path d="M 180 720 C 200 622 310 562 450 552 C 590 562 700 622 720 720 Z" fill="url(#nad-top)"/>
+  <path d="M 392 552 C 406 584 428 606 450 620 C 472 606 494 584 508 552 C 474 570 426 570 392 552 Z" fill="#FBE9E5"/>
+  <path d="M 392 552 C 406 584 428 606 450 620 C 472 606 494 584 508 552" fill="none" stroke="#EBCBC6" stroke-width="5" opacity=".85"/>
+  <path d="M 282 638 C 300 674 320 700 332 720 M 618 638 C 600 674 580 700 568 720" fill="none" stroke="#8E2A29" stroke-width="7" stroke-linecap="round" opacity=".32"/>
+
+  <!-- Лицо -->
+  <path d="M 450 160 C 528 160 576 208 580 285 C 585 365 552 438 508 470 C 488 485 470 490 450 490 C 430 490 412 485 392 470 C 348 438 315 365 320 285 C 324 208 372 160 450 160 Z" fill="url(#nad-skin)"/>
+  <path d="M 450 162 C 518 162 560 196 573 264 C 560 226 530 198 490 190 C 450 184 410 198 378 226 C 350 252 332 284 322 320 C 316 246 360 172 450 162 Z" fill="#C99273" opacity=".2"/>
+  <ellipse cx="356" cy="398" rx="38" ry="26" fill="url(#nad-blush)"/>
+  <ellipse cx="544" cy="398" rx="38" ry="26" fill="url(#nad-blush)"/>
+
+  <!-- Чёлка -->
+  <path d="M 318 280 C 328 208 376 148 448 132 C 518 118 574 154 596 228 C 604 250 604 270 600 288 C 582 256 560 230 534 212 C 508 194 480 192 452 202 C 420 212 392 236 368 262 C 348 282 332 294 320 302 Z" fill="url(#nad-hair)"/>
+
+  <!-- Брови и глаза -->
+  <path d="M 360 300 C 376 289 400 286 424 293 C 406 293 382 298 366 307 Z" fill="#68412F" opacity=".82"/>
+  <path d="M 476 293 C 500 286 524 289 540 300 C 518 297 494 293 478 303 Z" fill="#68412F" opacity=".82"/>
+  <path d="M 368 333 C 378 321 399 319 416 331 C 402 342 380 344 368 333 Z" fill="#FFF9F2"/>
+  <path d="M 484 331 C 501 319 522 321 532 333 C 520 344 498 342 484 331 Z" fill="#FFF9F2"/>
+  <circle cx="394" cy="331" r="9" fill="#6B7C70"/>
+  <circle cx="507" cy="331" r="9" fill="#6B7C70"/>
+  <circle cx="394" cy="331" r="4.2" fill="#2A201C"/>
+  <circle cx="507" cy="331" r="4.2" fill="#2A201C"/>
+  <circle cx="391" cy="328" r="2.5" fill="#FFF9F0" opacity=".9"/>
+  <circle cx="504" cy="328" r="2.5" fill="#FFF9F0" opacity=".9"/>
+  <path d="M 364 330 C 376 317 399 315 418 326" fill="none" stroke="#2C1E19" stroke-width="4.2" stroke-linecap="round"/>
+  <path d="M 482 326 C 501 315 524 317 536 330" fill="none" stroke="#2C1E19" stroke-width="4.2" stroke-linecap="round"/>
+  <path d="M 373 339 C 386 344 402 343 414 337" fill="none" stroke="#C58F70" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+  <path d="M 486 337 C 499 343 515 344 528 339" fill="none" stroke="#C58F70" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+
+  <!-- Нос и веснушки -->
+  <path d="M 448 345 C 452 370 460 392 456 411" fill="none" stroke="#DCA585" stroke-width="4" stroke-linecap="round" opacity=".38"/>
+  <path d="M 437 414 C 442 423 452 428 462 421" fill="none" stroke="#C38A6D" stroke-width="3.4" stroke-linecap="round" opacity=".72"/>
+  <path d="M 442 412 C 445 406 450 405 454 411 C 457 416 452 420 445 420 Z" fill="#E4A88A" opacity=".33"/>
+  <g fill="#C98F73" opacity=".38">
+    <circle cx="432" cy="402" r="2.3"/><circle cx="440" cy="408" r="1.8"/><circle cx="424" cy="411" r="1.7"/>
+    <circle cx="468" cy="400" r="2.2"/><circle cx="460" cy="408" r="1.7"/><circle cx="476" cy="409" r="1.6"/>
+    <circle cx="386" cy="389" r="1.6"/><circle cx="378" cy="396" r="1.4"/><circle cx="515" cy="388" r="1.6"/><circle cx="523" cy="396" r="1.3"/>
+  </g>
+
+  <!-- Улыбка -->
+  <path d="M 403 449 C 427 457 473 457 497 449 C 477 467 423 467 403 449 Z" fill="#BE746C"/>
+  <path d="M 411 450 C 430 442 447 445 450 450 C 453 445 470 442 489 450 C 470 459 430 459 411 450 Z" fill="#C78178"/>
+  <path d="M 405 449 C 426 452 447 457 450 458 C 453 457 474 452 495 449" fill="none" stroke="#97544F" stroke-width="2" stroke-linecap="round"/>
+  <path d="M 396 442 C 386 448 378 455 374 464 M 504 442 C 514 448 522 455 526 464" fill="none" stroke="#D6A080" stroke-width="2" stroke-linecap="round" opacity=".5"/>
+
+  <!-- Тонкие очки -->
+  <g fill="#FFFFFF" fill-opacity=".06" stroke="#49342C" stroke-width="4.2">
+    <rect x="348" y="312" width="92" height="56" rx="25"/>
+    <rect x="460" y="312" width="92" height="56" rx="25"/>
+  </g>
+  <path d="M 440 336 C 446 330 454 330 460 336 M 348 333 C 336 329 324 329 314 333 M 552 333 C 564 329 576 329 586 333" fill="none" stroke="#49342C" stroke-width="4.2" stroke-linecap="round"/>
+  <path d="M 366 327 C 380 317 396 315 412 322" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity=".16"/>
+  <path d="M 486 324 C 500 317 516 319 530 328" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity=".12"/>
+
+  <path d="M 390 484 C 416 493 484 493 510 484" fill="none" stroke="#D49A7A" stroke-width="4" stroke-linecap="round" opacity=".22"/>
+</svg>
