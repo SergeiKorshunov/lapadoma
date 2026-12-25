@@ -81,7 +81,7 @@ AVITO_SYNC_TIMEZONE=Europe/Moscow
 | [server/src/services/avito/scheduler.js](../server/src/services/avito/scheduler.js) | Cron-планировщик с часовым поясом |
 | [server/src/scripts/syncAvito.js](../server/src/scripts/syncAvito.js) | Ручной запуск синхронизации |
 | [server/src/controllers/avitoController.js](../server/src/controllers/avitoController.js) | `GET /api/avito/listings` |
-| [frontend/src/store/useExternalListingsStore.js](../frontend/src/store/useExternalListingsStore.js) | Zustand-стор внешних объявлений |
+| [frontend/src/store/slices/externalListingsSlice.js](../frontend/src/store/slices/externalListingsSlice.js) | Redux-слайс внешних объявлений |
 | [frontend/src/hooks/useAnimalFilters.js](../frontend/src/hooks/useAnimalFilters.js) | Объединение каталога, фильтр `source`, города из данных |
 | [frontend/src/components/animals/ExternalListingCard/ExternalListingCard.jsx](../frontend/src/components/animals/ExternalListingCard/ExternalListingCard.jsx) | Карточка Авито |
 | [frontend/src/components/ui/AvitoBadge/AvitoBadge.jsx](../frontend/src/components/ui/AvitoBadge/AvitoBadge.jsx) | Бейдж «Из Авито» |

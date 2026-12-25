@@ -1,16 +1,17 @@
 import { useEffect } from 'react';
+import { useDispatch, useSelector, useStore } from 'react-redux';
 import { RouterProvider } from 'react-router-dom';
 import { ErrorState } from '@/components/ui/ErrorState/ErrorState';
 import { Loader } from '@/components/ui/Loader/Loader';
-import { useAnimalsStore } from '@/store/useAnimalsStore';
-import { useAuthStore } from '@/store/useAuthStore';
-import { useCuratorsStore } from '@/store/useCuratorsStore';
-import { useExternalListingsStore } from '@/store/useExternalListingsStore';
+import { fetchAnimals } from '@/store/slices/animalsSlice';
+import { initializeAuth } from '@/store/slices/authSlice';
+import { fetchCurators } from '@/store/slices/curatorsSlice';
+import { fetchExternalListings } from '@/store/slices/externalListingsSlice';
 import { router } from '@/app/router';
 import styles from './AppBootstrap.module.css';
 
 /**
- * Стартовая загрузка приложения.
+ * Стартовая загрузка приложения через Redux Toolkit.
  *
  * Параллельно:
  *  - восстанавливаем сессию по JWT (GET /api/auth/me);
@@ -19,33 +20,32 @@ import styles from './AppBootstrap.module.css';
  *  - загружаем объявления Авито (GET /api/avito/listings).
  *
  * Пока всё не готово — Loader. При ошибке — экран с кнопкой повтора.
- * После загрузки маршруты рендерятся, и Header/PrivateRoute уже знают,
- * авторизован ли пользователь.
  */
 export function AppBootstrap() {
-  const authStatus = useAuthStore((state) => state.status);
-  const authError = useAuthStore((state) => state.error);
-  const initializeAuth = useAuthStore((state) => state.initialize);
+  const dispatch = useDispatch();
+  const store = useStore();
 
-  const animalsStatus = useAnimalsStore((state) => state.status);
-  const animalsError = useAnimalsStore((state) => state.error);
-  const loadAnimals = useAnimalsStore((state) => state.fetchAnimals);
+  const authStatus = useSelector((state) => state.auth.status);
+  const authError = useSelector((state) => state.auth.error);
 
-  const curatorsStatus = useCuratorsStore((state) => state.status);
-  const curatorsError = useCuratorsStore((state) => state.error);
-  const loadCurators = useCuratorsStore((state) => state.fetchCurators);
+  const animalsStatus = useSelector((state) => state.animals.status);
+  const animalsError = useSelector((state) => state.animals.error);
 
-  const externalStatus = useExternalListingsStore((state) => state.status);
-  const externalError = useExternalListingsStore((state) => state.error);
-  const loadExternalListings = useExternalListingsStore((state) => state.fetchListings);
+  const curatorsStatus = useSelector((state) => state.curators.status);
+  const curatorsError = useSelector((state) => state.curators.error);
+
+  const externalStatus = useSelector((state) => state.externalListings.status);
+  const externalError = useSelector((state) => state.externalListings.error);
 
   useEffect(() => {
-    // getState() защищает от двойного запуска в StrictMode.
-    if (useAuthStore.getState().status === 'idle') initializeAuth();
-    if (useAnimalsStore.getState().status === 'idle') loadAnimals();
-    if (useCuratorsStore.getState().status === 'idle') loadCurators();
-    if (useExternalListingsStore.getState().status === 'idle') loadExternalListings();
-  }, [initializeAuth, loadAnimals, loadCurators, loadExternalListings]);
+    // getState() защищает от двойного запуска в StrictMode: после первого
+    // dispatch статус уже не idle, поэтому повторный запрос не уходит.
+    const state = store.getState();
+    if (state.auth.status === 'idle') dispatch(initializeAuth());
+    if (state.animals.status === 'idle') dispatch(fetchAnimals());
+    if (state.curators.status === 'idle') dispatch(fetchCurators());
+    if (state.externalListings.status === 'idle') dispatch(fetchExternalListings());
+  }, [dispatch, store]);
 
   const isLoading =
     authStatus === 'idle' ||
@@ -69,15 +69,14 @@ export function AppBootstrap() {
 
   if (error) {
     const retry = () => {
-      const authState = useAuthStore.getState();
-      const animalsState = useAnimalsStore.getState();
-      const curatorsState = useCuratorsStore.getState();
-      const externalState = useExternalListingsStore.getState();
+      const state = store.getState();
 
-      if (authState.status === 'error') authState.initialize();
-      if (animalsState.status === 'error') animalsState.fetchAnimals();
-      if (curatorsState.status === 'error') curatorsState.fetchCurators();
-      if (externalState.status === 'error') externalState.fetchListings();
+      if (state.auth.status === 'error') dispatch(initializeAuth());
+      if (state.animals.status === 'error') dispatch(fetchAnimals());
+      if (state.curators.status === 'error') dispatch(fetchCurators());
+      if (state.externalListings.status === 'error') {
+        dispatch(fetchExternalListings());
+      }
     };
 
     return (

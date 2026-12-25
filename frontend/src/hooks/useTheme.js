@@ -1,13 +1,14 @@
-import { useThemeStore } from '@/store/useThemeStore';
+import { useDispatch, useSelector } from 'react-redux';
+import { toggleTheme as toggleThemeAction } from '@/store/slices/themeSlice';
 
 /** Удобный хук для компонентов, которым нужно знать текущую тему. */
 export function useTheme() {
-  const theme = useThemeStore((state) => state.theme);
-  const toggleTheme = useThemeStore((state) => state.toggleTheme);
+  const dispatch = useDispatch();
+  const theme = useSelector((state) => state.theme.theme);
 
   return {
     theme,
     isDark: theme === 'dark',
-    toggleTheme,
+    toggleTheme: () => dispatch(toggleThemeAction()),
   };
 }

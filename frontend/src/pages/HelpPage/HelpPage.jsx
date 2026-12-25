@@ -11,8 +11,8 @@ import { Breadcrumbs, Button, Card, ErrorState, Loader } from '@/components/ui';
 import { ShopCartDialog } from '@/components/shop/ShopCartDialog/ShopCartDialog';
 import { ShopProductCard } from '@/components/shop/ShopProductCard/ShopProductCard';
 import { SHOP_CATEGORY_OPTIONS } from '@/data/shopCategories';
+import { useCart } from '@/hooks/useCart';
 import { useShopProducts } from '@/hooks/useShopProducts';
-import { useCartStore } from '@/store/useCartStore';
 import { formatRub } from '@/utils/formatRub';
 import { pluralize } from '@/utils/formatAge';
 import styles from './HelpPage.module.css';
@@ -22,8 +22,7 @@ export function HelpPage() {
   const [activeCategory, setActiveCategory] = useState('all');
   const [isCartOpen, setIsCartOpen] = useState(false);
 
-  const items = useCartStore((state) => state.items);
-  const addItem = useCartStore((state) => state.addItem);
+  const { items, addItem } = useCart();
 
   const availableCategories = useMemo(() => {
     const counts = new Map();

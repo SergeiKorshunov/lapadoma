@@ -1,6 +1,6 @@
 # Шпаргалка к защите Шага 2 (архив)
 
-> **Важно:** это материалы этапа 2. На Шаге 3 `mockApi` заменён настоящим Express + MongoDB API, клиентская имитация авторизации удалена, а кураторы приходят из MongoDB. Актуальная схема — в [шпаргалке Шага 3](step-3-defense.md) и в корневом README. Вопросы ниже о Zustand, хуках, URL-фильтрах, пагинации, формах и доступности остаются полезными; рассказы про `mockApi`, SHA-256 и «сессию в localStorage без backend» относятся к истории Шага 2.
+> **Важно:** это материалы этапа 2. На Шаге 3 `mockApi` заменён настоящим Express + MongoDB API, клиентская имитация авторизации удалена, а кураторы приходят из MongoDB. Текущее управление состоянием переведено на Redux Toolkit. Актуальная схема — в [шпаргалке Шага 3](step-3-defense.md) и в корневом README. Вопросы ниже о хуках, URL-фильтрах, пагинации, формах и доступности остаются полезными; рассказы про `mockApi`, SHA-256 и «сессию в localStorage без backend» относятся к истории Шага 2.
 
 Этот файл — короткий план ответа: что показать, как объяснить код и что отвечать на вероятные вопросы. Все ссылки ведут на реальные файлы проекта.
 
@@ -21,14 +21,14 @@
 ```text
 UI (страница/компонент)
   → кастомный хук (useForm / useAuth / useAnimals / useAnimalFilters)
-    → Zustand-стор
+    → Redux Toolkit (store + slices)
       → mockApi (имитация сервера)
         → localStorage / sessionStorage
 ```
 
 - **Компоненты** ничего не знают о localStorage и о том, как именно хранятся данные.
 - **Хуки** дают удобный интерфейс: `handleChange`, `login`, `addAnimal`, `setPage`.
-- **Сторы** — единый источник правды для всех страниц. После создания/изменения/удаления обновляется массив в сторе, поэтому главная, кабинет и анкета сразу показывают актуальные данные.
+- **Redux-слайсы** — единый источник правды для всех страниц. После создания/изменения/удаления обновляется массив в store, поэтому главная, кабинет и анкета сразу показывают актуальные данные.
 - **mockApi** специально сделан отдельным слоем с `async/await` и задержкой, как настоящий сервер. На Шаге 3 меняются только тела его функций.
 
 `AppBootstrap` при старте ждёт восстановление сессии и загрузку животных, показывает `Loader`, а при ошибке — экран с кнопкой повтора. После этого рендерится роутер.
@@ -38,11 +38,11 @@ UI (страница/компонент)
 | Файл | Что там |
 | --- | --- |
 | ~~mockApi.js~~ | Был имитацией API на Шаге 2; на Шаге 3 заменён на [client.js](../frontend/src/api/client.js) и [shelterApi.js](../frontend/src/api/shelterApi.js) |
-| [useAuthStore.js](../frontend/src/store/useAuthStore.js) | Zustand-стор авторизации |
-| [useAnimalsStore.js](../frontend/src/store/useAnimalsStore.js) | Zustand-стор животных и CRUD-действия |
+| [authSlice.js](../frontend/src/store/slices/authSlice.js) | Redux-слайс авторизации |
+| [animalsSlice.js](../frontend/src/store/slices/animalsSlice.js) | Redux-слайс животных и CRUD-действий |
 | [useForm.js](../frontend/src/hooks/useForm.js) | Универсальная логика форм: значения, ошибки, касания, отправка |
-| [useAuth.js](../frontend/src/hooks/useAuth.js) | Обёртка над стором авторизации |
-| [useAnimals.js](../frontend/src/hooks/useAnimals.js) | Обёртка над стором животных |
+| [useAuth.js](../frontend/src/hooks/useAuth.js) | Обёртка над Redux-состоянием авторизации |
+| [useAnimals.js](../frontend/src/hooks/useAnimals.js) | Обёртка над Redux-состоянием животных |
 | [useAnimalFilters.js](../frontend/src/hooks/useAnimalFilters.js) | Фильтры и пагинация через URL |
 | [AppBootstrap.jsx](../frontend/src/app/AppBootstrap.jsx) | Стартовая загрузка, `Loader`, экран ошибки |
 | [router.jsx](../frontend/src/app/router.jsx) | Все маршруты |
@@ -58,18 +58,18 @@ UI (страница/компонент)
 
 ## 4. Вопросы и короткие ответы
 
-### Почему Zustand, а не Redux Toolkit?
+### Почему Redux Toolkit?
 
-Zustand даёт меньше шаблонного кода: стор — это функция `create`, состояние и действия лежат рядом, компонент сам выбирает нужный кусок через селектор. Для приложения с двумя доменами (авторизация и животные) этого достаточно. Redux Toolkit имел бы смысл при большой команде, сложных цепочках экшенов и требовании строгих DevTools-практик.
+Redux Toolkit выбран как единая библиотека управления состоянием. Store собирается через `configureStore`, состояние разделено на slices, асинхронные запросы оформлены через `createAsyncThunk`, а компоненты читают данные через `useSelector` и обновляют их через `useDispatch`. Это даёт предсказуемый поток данных, Redux DevTools и единый подход для авторизации, животных, кураторов, объявлений, магазина, корзины, темы и заказов.
 
-### Почему Zustand не хранит фильтры?
+### Почему Redux не хранит фильтры?
 
 Фильтры и страница — это состояние навигации. Если хранить их в URL, получаем бесплатно:
 - ссылку `/?curator=marina`, которую можно отправить;
 - работающие кнопки «назад/вперёд»;
 - переход со страницы куратора обычной ссылкой.
 
-Zustand отвечает за данные, URL — за то, как эти данные показаны.
+Redux отвечает за данные, URL — за то, как эти данные показаны.
 
 ### Что делает `useAnimalFilters`?
 
@@ -159,7 +159,7 @@ const pageItems = filteredAnimals.slice(start, start + PAGE_SIZE);
 
 На трёх уровнях:
 1. `EditAnimalPage` сравнивает `animal.ownerId` с id текущего пользователя и показывает «Это не ваше объявление».
-2. `useAnimalsStore` передаёт id пользователя в API.
+2. `animalsSlice`/`useAnimals` передаёт id пользователя в API.
 3. `mockApi.updateAnimal/deleteAnimal` вызывает `ensureOwner` и выбрасывает ошибку, если владелец не совпадает.
 
 ### Как хранятся данные и пароли?
@@ -243,7 +243,7 @@ const pageItems = filteredAnimals.slice(start, start + PAGE_SIZE);
 
 - [x] React, компонентный подход
 - [x] React Router: список, один элемент, приватные страницы, вход/регистрация
-- [x] Библиотека управления состоянием — Zustand
+- [x] Библиотека управления состоянием — Redux Toolkit
 - [x] Кастомные хуки — `useForm`, `useAuth`, `useAnimals`, `useAnimalFilters`
 - [x] `Loader`
 - [x] Базовые компоненты — `Button`, `Input`, `Card`, `Checkbox`, `Loader` и др.

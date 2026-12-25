@@ -1,32 +1,28 @@
-import { useCallback, useEffect, useState } from 'react';
-import { fetchAdminOrders } from '@/api/shelterApi';
+import { useCallback, useEffect, useRef } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import { fetchAdminOrders as fetchAdminOrdersThunk } from '@/store/slices/ordersSlice';
+import { useAuth } from './useAuth';
 
 /** Все заказы для защищённой админ-страницы. */
 export function useAdminOrders() {
-  const [orders, setOrders] = useState([]);
-  const [status, setStatus] = useState('idle'); // idle | loading | ready | error
-  const [error, setError] = useState(null);
+  const dispatch = useDispatch();
+  const { isAdmin, user } = useAuth();
+  const orders = useSelector((state) => state.orders.adminOrders);
+  const status = useSelector((state) => state.orders.adminStatus);
+  const error = useSelector((state) => state.orders.adminError);
+  const loadedForUserRef = useRef(null);
 
-  const load = useCallback(async () => {
-    setStatus('loading');
-    setError(null);
-
-    try {
-      const nextOrders = await fetchAdminOrders();
-      setOrders(nextOrders);
-      setStatus('ready');
-    } catch (requestError) {
-      setStatus('error');
-      setError(
-        requestError?.message ||
-          'Не удалось загрузить заказы. Попробуйте ещё раз.',
-      );
-    }
-  }, []);
+  const load = useCallback(() => {
+    dispatch(fetchAdminOrdersThunk());
+  }, [dispatch]);
 
   useEffect(() => {
-    if (status === 'idle') load();
-  }, [load, status]);
+    if (!isAdmin || !user?.id) return;
+    if (loadedForUserRef.current === user.id) return;
+
+    loadedForUserRef.current = user.id;
+    load();
+  }, [isAdmin, load, user?.id]);
 
   return {
     orders,

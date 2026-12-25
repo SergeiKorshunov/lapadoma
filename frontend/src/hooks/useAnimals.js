@@ -1,33 +1,25 @@
 import { useEffect } from 'react';
-import { useAnimalsStore } from '@/store/useAnimalsStore';
+import { useDispatch, useSelector } from 'react-redux';
+import {
+  addAnimal as addAnimalThunk,
+  deleteAnimal as deleteAnimalThunk,
+  fetchAnimals as fetchAnimalsThunk,
+  updateAnimal as updateAnimalThunk,
+} from '@/store/slices/animalsSlice';
 
 /**
  * Кастомный хук для работы с питомцами.
- *
- * Возвращает:
- *  - animals       — массив для рендера;
- *  - status        — idle | loading | ready | error;
- *  - isLoading     — удобный флаг для Loader;
- *  - error         — текст ошибки загрузки;
- *  - refetch       — повторить загрузку;
- *  - addAnimal / updateAnimal / deleteAnimal — CRUD-действия стора.
- *
- * Если данные ещё не загружены, хук сам запускает загрузку. В нашем
- * приложении основную загрузку делает AppBootstrap, а этот «страховочный»
- * useEffect пригодится, если стор появится на странице раньше bootstrap.
+ * Хранит данные в Redux, а компонентам отдаёт готовые поля и действия.
  */
 export function useAnimals({ autoFetch = true } = {}) {
-  const animals = useAnimalsStore((state) => state.animals);
-  const status = useAnimalsStore((state) => state.status);
-  const error = useAnimalsStore((state) => state.error);
-  const fetchAnimals = useAnimalsStore((state) => state.fetchAnimals);
-  const addAnimal = useAnimalsStore((state) => state.addAnimal);
-  const updateAnimal = useAnimalsStore((state) => state.updateAnimal);
-  const deleteAnimal = useAnimalsStore((state) => state.deleteAnimal);
+  const dispatch = useDispatch();
+  const animals = useSelector((state) => state.animals.animals);
+  const status = useSelector((state) => state.animals.status);
+  const error = useSelector((state) => state.animals.error);
 
   useEffect(() => {
-    if (autoFetch && status === 'idle') fetchAnimals();
-  }, [autoFetch, fetchAnimals, status]);
+    if (autoFetch && status === 'idle') dispatch(fetchAnimalsThunk());
+  }, [autoFetch, dispatch, status]);
 
   return {
     animals,
@@ -35,9 +27,10 @@ export function useAnimals({ autoFetch = true } = {}) {
     isLoading: status === 'loading',
     isReady: status === 'ready',
     error,
-    refetch: fetchAnimals,
-    addAnimal,
-    updateAnimal,
-    deleteAnimal,
+    refetch: () => dispatch(fetchAnimalsThunk()),
+    addAnimal: (payload) => dispatch(addAnimalThunk(payload)).unwrap(),
+    updateAnimal: (animalId, payload) =>
+      dispatch(updateAnimalThunk({ animalId, payload })).unwrap(),
+    deleteAnimal: (animalId) => dispatch(deleteAnimalThunk(animalId)).unwrap(),
   };
 }

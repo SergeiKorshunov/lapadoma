@@ -1,16 +1,13 @@
-import { useCuratorsStore } from '@/store/useCuratorsStore';
+import { useSelector } from 'react-redux';
 
 /**
- * Возвращает куратора по его строковому id (slug).
+ * Возвращает куратора по строковому id (slug).
  * Если id не найден — первого куратора из списка.
- *
- * Кураторы загружаются в AppBootstrap до рендера маршрутов,
- * поэтому в карточках и анкетах список уже готов.
  */
 export function useCurator(curatorId) {
-  return useCuratorsStore(
+  return useSelector(
     (state) =>
-      state.curators.find((curator) => curator.id === curatorId) ??
-      state.curators[0],
+      state.curators.curators.find((curator) => curator.id === curatorId) ??
+      state.curators.curators[0],
   );
 }

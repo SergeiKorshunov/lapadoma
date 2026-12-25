@@ -1,40 +1,28 @@
-import { useCallback, useEffect, useState } from 'react';
-import { fetchMyShopOrders } from '@/api/shelterApi';
-import { useAuth } from '@/hooks/useAuth';
+import { useCallback, useEffect, useRef } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import { fetchMyOrders as fetchMyOrdersThunk } from '@/store/slices/ordersSlice';
+import { useAuth } from './useAuth';
 
 /** Заказы текущего пользователя для раздела «Мои заказы» в кабинете. */
 export function useMyShopOrders() {
-  const { isAuthenticated } = useAuth();
-  const [orders, setOrders] = useState([]);
-  const [status, setStatus] = useState('idle'); // idle | loading | ready | error
-  const [error, setError] = useState(null);
+  const dispatch = useDispatch();
+  const { isAuthenticated, user } = useAuth();
+  const orders = useSelector((state) => state.orders.myOrders);
+  const status = useSelector((state) => state.orders.myStatus);
+  const error = useSelector((state) => state.orders.myError);
+  const loadedForUserRef = useRef(null);
 
-  const load = useCallback(async () => {
-    if (!isAuthenticated) {
-      setOrders([]);
-      setStatus('ready');
-      return;
-    }
-
-    setStatus('loading');
-    setError(null);
-
-    try {
-      const nextOrders = await fetchMyShopOrders();
-      setOrders(nextOrders);
-      setStatus('ready');
-    } catch (requestError) {
-      setStatus('error');
-      setError(
-        requestError?.message ||
-          'Не удалось загрузить ваши заказы. Попробуйте ещё раз.',
-      );
-    }
-  }, [isAuthenticated]);
+  const load = useCallback(() => {
+    dispatch(fetchMyOrdersThunk());
+  }, [dispatch]);
 
   useEffect(() => {
-    if (isAuthenticated && status === 'idle') load();
-  }, [isAuthenticated, load, status]);
+    if (!isAuthenticated || !user?.id) return;
+    if (loadedForUserRef.current === user.id) return;
+
+    loadedForUserRef.current = user.id;
+    load();
+  }, [isAuthenticated, load, user?.id]);
 
   return {
     orders,

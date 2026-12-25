@@ -1,9 +1,9 @@
 import { Link } from 'react-router-dom';
+import { useSelector } from 'react-redux';
 import { ArrowRight, Hand, PawPrint } from 'lucide-react';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs/Breadcrumbs';
 import { Button, Card, CuratorMark } from '@/components/ui';
 import { useCurators } from '@/hooks/useCurators';
-import { useAnimalsStore } from '@/store/useAnimalsStore';
 import { curatorThemeStyle } from '@/utils/curatorTheme';
 import { pluralize } from '@/utils/formatAge';
 import styles from './CuratorsPage.module.css';
@@ -12,7 +12,7 @@ const HERO_TILTS = [-7, 2, 8];
 
 export function CuratorsPage() {
   const { curators } = useCurators();
-  const animals = useAnimalsStore((state) => state.animals);
+  const animals = useSelector((state) => state.animals.animals);
   const animalsWord = pluralize(animals.length, 'подопечный', 'подопечных', 'подопечных');
 
   return (

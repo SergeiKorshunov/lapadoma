@@ -1,19 +1,17 @@
 import { useEffect } from 'react';
-import { useCuratorsStore } from '@/store/useCuratorsStore';
+import { useDispatch, useSelector } from 'react-redux';
+import { fetchCurators as fetchCuratorsThunk } from '@/store/slices/curatorsSlice';
 
-/**
- * Кастомный хук для кураторов из API.
- * Возвращает список, статус загрузки, ошибку и функцию повтора.
- */
+/** Кастомный хук для кураторов из Redux. */
 export function useCurators({ autoFetch = true } = {}) {
-  const curators = useCuratorsStore((state) => state.curators);
-  const status = useCuratorsStore((state) => state.status);
-  const error = useCuratorsStore((state) => state.error);
-  const fetchCurators = useCuratorsStore((state) => state.fetchCurators);
+  const dispatch = useDispatch();
+  const curators = useSelector((state) => state.curators.curators);
+  const status = useSelector((state) => state.curators.status);
+  const error = useSelector((state) => state.curators.error);
 
   useEffect(() => {
-    if (autoFetch && status === 'idle') fetchCurators();
-  }, [autoFetch, fetchCurators, status]);
+    if (autoFetch && status === 'idle') dispatch(fetchCuratorsThunk());
+  }, [autoFetch, dispatch, status]);
 
   return {
     curators,
@@ -21,6 +19,6 @@ export function useCurators({ autoFetch = true } = {}) {
     error,
     isLoading: status === 'loading',
     isReady: status === 'ready',
-    refetch: fetchCurators,
+    refetch: () => dispatch(fetchCuratorsThunk()),
   };
 }

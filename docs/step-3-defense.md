@@ -20,7 +20,7 @@
 ## 2. Архитектура
 
 ```text
-React → хук → Zustand → shelterApi.js → client.js (fetch + JWT)
+React → хук → Redux Toolkit → shelterApi.js → client.js (fetch + JWT)
                                           │
                                    HTTP + CORS
                                           ▼
@@ -36,7 +36,7 @@ React → хук → Zustand → shelterApi.js → client.js (fetch + JWT)
 
 - **`client.js`** — один `fetch`-клиент: подставляет `Authorization`, парсит JSON, превращает ошибки сервера в `ApiError` с `message`, `field`, `status`.
 - **`shelterApi.js`** — функции предметной области: `fetchAnimals`, `fetchCurators`, `loginUser`, `registerUser`, `createAnimal` и т. д.
-- **Сторы Zustand** не знают о Mongo и Express; они вызывают `shelterApi` и обновляют своё состояние.
+- **Redux-слайсы** не знают о Mongo и Express; их `createAsyncThunk`-действия вызывают `shelterApi` и обновляют состояние через `extraReducers`.
 - **`AppBootstrap`** параллельно загружает сессию (`/api/auth/me`), животных и кураторов, показывает `Loader` и экран ошибки с повтором.
 
 ## 3. Где что лежит
@@ -59,9 +59,9 @@ React → хук → Zustand → shelterApi.js → client.js (fetch + JWT)
 | [server/src/seed/data/](../server/src/seed/data) | JSON стартовых 21 животных и 3 кураторов |
 | [frontend/src/api/client.js](../frontend/src/api/client.js) | Fetch-обёртка, JWT в localStorage, `ApiError` |
 | [frontend/src/api/shelterApi.js](../frontend/src/api/shelterApi.js) | Запросы к `/api/...` |
-| [frontend/src/store/useAuthStore.js](../frontend/src/store/useAuthStore.js) | `initialize`, `login`, `register`, `logout` |
-| [frontend/src/store/useAnimalsStore.js](../frontend/src/store/useAnimalsStore.js) | Загрузка и CRUD животных через API |
-| [frontend/src/store/useCuratorsStore.js](../frontend/src/store/useCuratorsStore.js) | Кураторы из API |
+| [frontend/src/store/slices/authSlice.js](../frontend/src/store/slices/authSlice.js) | `initializeAuth`, `login`, `register`, `logout` |
+| [frontend/src/store/slices/animalsSlice.js](../frontend/src/store/slices/animalsSlice.js) | Загрузка и CRUD животных через API |
+| [frontend/src/store/slices/curatorsSlice.js](../frontend/src/store/slices/curatorsSlice.js) | Кураторы из API |
 | [frontend/src/app/AppBootstrap.jsx](../frontend/src/app/AppBootstrap.jsx) | Стартовая загрузка трёх источников данных |
 
 ## 4. API
@@ -194,7 +194,7 @@ Animal хранит ссылку на Curator (ObjectId). `populate` подст�
 
 ### Как токен восстанавливается после перезагрузки?
 
-`AppBootstrap` вызывает `useAuthStore.initialize()`. Если в `localStorage` есть `lapadoma:token`, отправляется `GET /api/auth/me` с этим токеном. При успехе пользователь снова авторизован; при `401` токен удаляется, интерфейс становится гостевым. Если сервер недоступен, показывается экран ошибки с повтором, а не ложный «выход».
+`AppBootstrap` отправляет `initializeAuth()`. Если в `localStorage` есть `lapadoma:token`, отправляется `GET /api/auth/me` с этим токеном. При успехе пользователь снова авторизован; при `401` токен удаляется, интерфейс становится гостевым. Если сервер недоступен, показывается экран ошибки с повтором, а не ложный «выход».
 
 ### Что с «Запомнить меня»?
 

@@ -1,18 +1,19 @@
 import { useEffect } from 'react';
-import { useExternalListingsStore } from '@/store/useExternalListingsStore';
+import { useDispatch, useSelector } from 'react-redux';
+import { fetchExternalListings as fetchExternalListingsThunk } from '@/store/slices/externalListingsSlice';
 
-/** Кастомный хук для объявлений Авито. */
+/** Кастомный хук для объявлений Авито из Redux. */
 export function useExternalListings({ autoFetch = true } = {}) {
-  const listings = useExternalListingsStore((state) => state.listings);
-  const provider = useExternalListingsStore((state) => state.provider);
-  const isDemo = useExternalListingsStore((state) => state.isDemo);
-  const status = useExternalListingsStore((state) => state.status);
-  const error = useExternalListingsStore((state) => state.error);
-  const fetchListings = useExternalListingsStore((state) => state.fetchListings);
+  const dispatch = useDispatch();
+  const listings = useSelector((state) => state.externalListings.listings);
+  const provider = useSelector((state) => state.externalListings.provider);
+  const isDemo = useSelector((state) => state.externalListings.isDemo);
+  const status = useSelector((state) => state.externalListings.status);
+  const error = useSelector((state) => state.externalListings.error);
 
   useEffect(() => {
-    if (autoFetch && status === 'idle') fetchListings();
-  }, [autoFetch, fetchListings, status]);
+    if (autoFetch && status === 'idle') dispatch(fetchExternalListingsThunk());
+  }, [autoFetch, dispatch, status]);
 
   return {
     listings,
@@ -22,6 +23,6 @@ export function useExternalListings({ autoFetch = true } = {}) {
     error,
     isLoading: status === 'loading',
     isReady: status === 'ready',
-    refetch: fetchListings,
+    refetch: () => dispatch(fetchExternalListingsThunk()),
   };
 }

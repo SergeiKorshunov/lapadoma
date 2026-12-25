@@ -52,7 +52,7 @@ animal-shelter/
 │   │   ├── data/                 # reference, demoAccount (только UI-справочники)
 │   │   ├── hooks/                # useForm, useAuth, useAnimals, useCurators, useExternalListings…
 │   │   ├── pages/                # Home, Animal, Curators, Login, Register, Account, Add, Edit, NotFound
-│   │   ├── store/                # useAuthStore, useAnimalsStore, useCuratorsStore, useExternalListingsStore
+│   │   ├── store/                # Redux Toolkit: store.js, slices/* (auth, animals, cart…)
 │   │   ├── styles/globals.css
 │   │   ├── utils/                # фильтры, форматирование, тема куратора
 │   │   └── main.jsx

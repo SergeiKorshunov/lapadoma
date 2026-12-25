@@ -1,17 +1,17 @@
 import { Link } from 'react-router-dom';
+import { useSelector } from 'react-redux';
 import { ArrowDown, ArrowUpRight, Heart, PawPrint } from 'lucide-react';
 import { AnimalImage, Button } from '@/components/ui';
 import { SHELTER_CONTACT } from '@/data/reference';
-import { useAnimalsStore } from '@/store/useAnimalsStore';
 import { formatAge, pluralize } from '@/utils/formatAge';
 import styles from './HeroSection.module.css';
 
 /**
- * Первый экран главной. Данные для коллажа и счётчиков берутся из Zustand,
+ * Первый экран главной. Данные для коллажа и счётчиков берутся из Redux,
  * поэтому цифры всегда совпадают с реальным списком питомцев.
  */
 export function HeroSection() {
-  const animals = useAnimalsStore((state) => state.animals);
+  const animals = useSelector((state) => state.animals.animals);
 
   const mainAnimal = animals.find((animal) => animal.name === 'Марфа') ?? animals[0];
   const secondAnimal =

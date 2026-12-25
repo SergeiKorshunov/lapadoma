@@ -73,21 +73,32 @@ const { values, handleChange, handleSubmit, getError } = useForm({
 
 ### 4. Библиотека для управления состоянием — ✅
 
-Используется **Zustand**. Сторы лежат в [frontend/src/store](../frontend/src/store):
+Используется **Redux Toolkit**. Store собирается в [store.js](../frontend/src/store/store.js), а состояние разделено на slices в [store/slices](../frontend/src/store/slices):
 
-- [useAnimalsStore.js](../frontend/src/store/useAnimalsStore.js#L17-L65) — список животных и CRUD-действия; после создания/обновления/удаления обновляется локальный массив и все экраны сразу видят изменения.
-- [useAuthStore.js](../frontend/src/store/useAuthStore.js#L21-L72) — вход, регистрация, выход и восстановление сессии по JWT.
-- [useCuratorsStore.js](../frontend/src/store/useCuratorsStore.js#L8-L29) — кураторы из API.
-- [useExternalListingsStore.js](../frontend/src/store/useExternalListingsStore.js#L9-L34) — объявления Авито.
+- [authSlice.js](../frontend/src/store/slices/authSlice.js) — текущий пользователь, восстановление сессии, вход, регистрация и выход.
+- [animalsSlice.js](../frontend/src/store/slices/animalsSlice.js) — список животных и CRUD-действия.
+- [curatorsSlice.js](../frontend/src/store/slices/curatorsSlice.js) — кураторы из API.
+- [externalListingsSlice.js](../frontend/src/store/slices/externalListingsSlice.js) — объявления Авито.
+- [shopProductsSlice.js](../frontend/src/store/slices/shopProductsSlice.js) — товары и услуги мини-магазина.
+- [cartSlice.js](../frontend/src/store/slices/cartSlice.js) — корзина с сохранением в `localStorage`.
+- [themeSlice.js](../frontend/src/store/slices/themeSlice.js) — дневная и ночная тема.
+- [ordersSlice.js](../frontend/src/store/slices/ordersSlice.js) — заказы пользователя и все заказы для админ-панели.
+
+Компоненты получают данные через `useSelector` и отправляют действия через `useDispatch`, а асинхронные запросы оформлены с помощью `createAsyncThunk`. Провайдер Redux подключён в [main.jsx](../frontend/src/main.jsx), кастомные хуки (`useAuth`, `useAnimals`, `useCurators` и другие) остались удобной обёрткой над Redux.
 
 Пример:
 
 ```js
-export const useAnimalsStore = create((set, get) => ({
-  animals: [],
-  status: 'idle',
-  fetchAnimals: async () => { /* GET /api/animals */ },
-}));
+export const fetchAnimals = createAsyncThunk(
+  'animals/fetch',
+  async (_, { rejectWithValue }) => {
+    try {
+      return await fetchAnimalsApi();
+    } catch (error) {
+      return rejectWithValue(toRejectedPayload(error, 'Ошибка загрузки'));
+    }
+  },
+);
 ```
 
 ### 5. Редактирование элементов — ✅
@@ -244,7 +255,7 @@ email: { type: String, required: true, unique: true, lowercase: true },
 
 - **Шаг 4 — Авито через Apify:** `ExternalListing`, нормализация, задачи Apify, планировщик, объединённый каталог. Это не требуется приведённым списком, но усиливает проект.
 - **Карта `/map` на Яндекс.Картах:** маркеры по центрам городов, список животных и объявлений по клику, переходы в анкеты и на Авито, кнопка «Смотреть на карте» из анкеты. Ключ хранится в `frontend/.env` (`VITE_YANDEX_MAPS_API_KEY`), не в коде.
-- **Дневной и ночной режим:** кнопка в шапке, Zustand-стор `useThemeStore`, сохранение в `lapadoma:theme`, ночная палитра через CSS-переменные и прокручиваемые фоновые иллюстрации: домик с креслом и спящим котиком плюс восемь маленьких историй с питомцами и хозяевами.
+- **Дневной и ночной режим:** кнопка в шапке, Redux-слайс `themeSlice`, сохранение в `lapadoma:theme`, ночная палитра через CSS-переменные и прокручиваемые фоновые иллюстрации: домик с креслом и спящим котиком плюс восемь маленьких историй с питомцами и хозяевами.
 - **Фильтры и пагинация:** `useAnimalFilters` + URL-параметры (`?species=cat&city=Симферополь&page=2`).
 - **Права владельца:** `ensureOwner` на сервере и `PrivateRoute` на клиенте; чужое объявление изменить нельзя (403).
 - **Единая обработка ошибок:** сервер отдаёт `{ message, field? }`, клиент показывает ошибки у конкретного поля.

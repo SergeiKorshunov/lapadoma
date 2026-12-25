@@ -16,7 +16,7 @@ import { Button, Input } from '@/components/ui';
 import { ShopIcon } from '@/components/shop/ShopIcon/ShopIcon';
 import { createShopOrder } from '@/api/shelterApi';
 import { useAuth } from '@/hooks/useAuth';
-import { useCartStore } from '@/store/useCartStore';
+import { useCart } from '@/hooks/useCart';
 import {
   DEMO_CARD,
   formatCardNumber,
@@ -81,11 +81,7 @@ export function ShopCartDialog({ open, onClose, paymentMode = 'demo' }) {
   const formId = useId().replace(/:/g, '');
   const { user, isAuthenticated } = useAuth();
 
-  const items = useCartStore((state) => state.items);
-  const increase = useCartStore((state) => state.increase);
-  const decrease = useCartStore((state) => state.decrease);
-  const removeItem = useCartStore((state) => state.removeItem);
-  const clear = useCartStore((state) => state.clear);
+  const { items, increase, decrease, removeItem, clear } = useCart();
 
   const [step, setStep] = useState('cart');
   const [form, setForm] = useState(INITIAL_FORM);
