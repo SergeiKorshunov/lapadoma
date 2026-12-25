@@ -5,6 +5,26 @@
 Apify Task - обновление раз в двое суток, телефоны не собираются, есть ссылки на объявление и профиль продавца.
 Имеются тестовые животные чтобы показать проект. так же представлена смена режимов (день/ночь).
 
+Запуск на локальном компьютере:
+Необходимо запустить 2 терминала.
+1) cd C:\Users\Сергей\Documents\deepseek-harness\default-workspace\animal-shelter\server
+npm run dev
+2) cd C:\Users\Сергей\Documents\deepseek-harness\default-workspace\animal-shelter\frontend
+npm run dev
+
+Открыть в браузере: http://localhost:5173
+так же для работы необходимо установить и подключить Mongo DB Compass.
+
+Режим разработки: 
+На сервер изменения попадут только после Гит-коммита и пуша.
+cd C:\Users\Сергей\Documents\deepseek-harness\default-workspace\animal-shelter
+git status
+git add -A
+git commit -m "Что изменил"
+git push
+
+Онлайн-предпросмотр: https://SergeiKorshunov.github.io/lapadoma/
+
 Структура проекта
 
 ```
