@@ -1,5 +1,5 @@
 import { createApp } from './app.js';
-import { connectDatabase, disconnectDatabase } from './config/db.js';
+import { connectDatabase, disconnectDatabase, redactMongoUri } from './config/db.js';
 import { avitoEnv, env } from './config/env.js';
 import { ensureSeed } from './seed/seed.js';
 import { ensureFixtureListings } from './services/avito/syncService.js';
@@ -55,7 +55,7 @@ async function start() {
     process.on('SIGINT', () => shutdown('SIGINT'));
     process.on('SIGTERM', () => shutdown('SIGTERM'));
   } catch (error) {
-    console.error('Сервер не запущен:', error.message);
+    console.error('Сервер не запущен:', redactMongoUri(error.message));
     process.exit(1);
   }
 }

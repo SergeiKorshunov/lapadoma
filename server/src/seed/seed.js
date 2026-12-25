@@ -56,7 +56,7 @@ export async function ensureSeed({ reset = false } = {}) {
       email: DEMO_USER.email,
       passwordHash,
     });
-    console.log(`Создан демо-пользователь: ${DEMO_USER.email} / ${DEMO_USER.password}`);
+    console.log(`Создан демо-пользователь: ${DEMO_USER.email}`);
   }
 
   const curators = await Curator.find();
