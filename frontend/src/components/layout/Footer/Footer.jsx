@@ -29,6 +29,7 @@ export function Footer() {
             <Link to="/">Найти питомца</Link>
             <Link to="/map">Карта</Link>
             <Link to="/curators">Кураторы</Link>
+            <Link to="/help">Помогите нам</Link>
             <Link to="/account">Личный кабинет</Link>
             <Link to="/account/animals/new">Пристроить питомца</Link>
           </nav>

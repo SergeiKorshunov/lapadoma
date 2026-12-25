@@ -25,6 +25,28 @@ export async function fetchAvitoListings() {
   };
 }
 
+// --- Мини-магазин «Помогите нам» ---
+export async function fetchShopProducts() {
+  const data = await apiRequest('/shop/products', { auth: false });
+  return {
+    products: data.products ?? [],
+    paymentMode: data.paymentMode ?? 'demo',
+  };
+}
+
+/**
+ * Оформление заказа. Полный номер карты, срок и CVC сюда не передаются:
+ * только последние 4 цифры для истории заказа.
+ */
+export async function createShopOrder(payload) {
+  const data = await apiRequest('/shop/orders', {
+    method: 'POST',
+    body: payload,
+    auth: false,
+  });
+  return data.order;
+}
+
 // --- Авторизация ---
 export function loginUser({ email, password }) {
   return apiRequest('/auth/login', {

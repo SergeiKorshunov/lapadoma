@@ -5,6 +5,7 @@ import { HomePage } from '@/pages/HomePage/HomePage';
 import { AnimalPage } from '@/pages/AnimalPage/AnimalPage';
 import { CuratorsPage } from '@/pages/CuratorsPage/CuratorsPage';
 import { MapPage } from '@/pages/MapPage/MapPage';
+import { HelpPage } from '@/pages/HelpPage/HelpPage';
 import { LoginPage } from '@/pages/LoginPage/LoginPage';
 import { RegisterPage } from '@/pages/RegisterPage/RegisterPage';
 import { AccountPage } from '@/pages/AccountPage/AccountPage';
@@ -20,6 +21,7 @@ import { NotFoundPage } from '@/pages/NotFoundPage/NotFoundPage';
  *   /animals/:animalId        — страница одного питомца
  *   /curators                 — три куратора приюта
  *   /map                      — карта животных и объявлений по городам Крыма
+ *   /help                     — мини-магазин помощи «Помогите нам»
  *   /login, /register         — вход и регистрация
  *
  * Приватные (обёрнуты PrivateRoute):
@@ -38,6 +40,7 @@ export const router = createBrowserRouter([
       { path: 'animals/:animalId', element: <AnimalPage /> },
       { path: 'curators', element: <CuratorsPage /> },
       { path: 'map', element: <MapPage /> },
+      { path: 'help', element: <HelpPage /> },
       { path: 'login', element: <LoginPage /> },
       { path: 'register', element: <RegisterPage /> },
 

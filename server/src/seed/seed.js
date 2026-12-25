@@ -5,6 +5,8 @@ import { DEMO_USER } from '../config/constants.js';
 import { Animal } from '../models/Animal.js';
 import { Curator } from '../models/Curator.js';
 import { ExternalListing } from '../models/ExternalListing.js';
+import { ShopOrder } from '../models/ShopOrder.js';
+import { ShopProduct } from '../models/ShopProduct.js';
 import { User } from '../models/User.js';
 
 function loadSeedJson(fileName) {
@@ -14,15 +16,19 @@ function loadSeedJson(fileName) {
 
 const seedCurators = loadSeedJson('curators.json');
 const seedAnimals = loadSeedJson('animals.json');
+const seedShopProducts = loadSeedJson('shopProducts.json');
 
 /**
  * Гарантирует наличие стартовых данных:
  *  - трёх кураторов (Марина, Надежда, Сергей);
  *  - демо-пользователя demo@lapadoma.ru / demo123;
- *  - 21 животного, распределённого по 7 на куратора.
+ *  - 21 животного, распределённого по 7 на куратора;
+ *  - 16 позиций мини-магазина помощи «Помогите нам».
  *
- * Запускается автоматически при старте сервера и не перезаписывает
- * уже существующие записи. Для полного сброса используйте npm run seed:reset.
+ * Запускается автоматически при старте сервера. Животные добавляются только
+ * в пустую коллекцию, а товары помощи обновляются по slug, чтобы новые цены
+ * и описания из seed-файла попадали в базу. Для полного сброса используйте
+ * npm run seed:reset.
  */
 export async function ensureSeed({ reset = false } = {}) {
   if (reset) {
@@ -31,9 +37,11 @@ export async function ensureSeed({ reset = false } = {}) {
       Curator.deleteMany({}),
       User.deleteMany({}),
       ExternalListing.deleteMany({}),
+      ShopProduct.deleteMany({}),
+      ShopOrder.deleteMany({}),
     ]);
     console.log(
-      'Коллекции animals, curators, users и внешние объявления очищены (seed:reset).',
+      'Коллекции animals, curators, users, внешние объявления, товары и заказы очищены (seed:reset).',
     );
   }
 
@@ -43,6 +51,16 @@ export async function ensureSeed({ reset = false } = {}) {
     await Curator.updateOne(
       { slug: id },
       { $setOnInsert: { ...rest, slug: id, order: index } },
+      { upsert: true },
+    );
+  }
+
+  // Товары и услуги мини-магазина. $set обновляет цены и описания из seed-файла.
+  for (const [index, product] of seedShopProducts.entries()) {
+    const { slug, ...rest } = product;
+    await ShopProduct.updateOne(
+      { slug },
+      { $set: { ...rest, slug, order: product.order ?? index + 1 } },
       { upsert: true },
     );
   }
@@ -87,11 +105,19 @@ export async function ensureSeed({ reset = false } = {}) {
     console.log(`Добавлено животных: ${documents.length}`);
   }
 
-  const [finalCurators, finalAnimals] = await Promise.all([
+  const [finalCurators, finalAnimals, finalShopProducts] = await Promise.all([
     Curator.countDocuments(),
     Animal.countDocuments(),
+    ShopProduct.countDocuments({ isActive: true }),
   ]);
 
-  console.log(`В базе: кураторов — ${finalCurators}, животных — ${finalAnimals}`);
-  return { demoUser, curatorsCount: finalCurators, animalsCount: finalAnimals };
+  console.log(
+    `В базе: кураторов — ${finalCurators}, животных — ${finalAnimals}, товаров помощи — ${finalShopProducts}`,
+  );
+  return {
+    demoUser,
+    curatorsCount: finalCurators,
+    animalsCount: finalAnimals,
+    shopProductsCount: finalShopProducts,
+  };
 }

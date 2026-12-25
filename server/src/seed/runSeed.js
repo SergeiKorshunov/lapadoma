@@ -4,7 +4,7 @@ import { ensureSeed } from './seed.js';
 /**
  * Ручной запуск сидирования:
  *   npm run seed        — добавить недостающие стартовые данные
- *   npm run seed:reset  — полностью очистить animals, curators, users и засеять заново
+ *   npm run seed:reset  — полностью очистить animals, curators, users, объявления, товары и заказы и засеять заново
  */
 const reset = process.argv.includes('--reset');
 

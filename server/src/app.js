@@ -5,6 +5,7 @@ import authRoutes from './routes/authRoutes.js';
 import animalsRoutes from './routes/animalsRoutes.js';
 import avitoRoutes from './routes/avitoRoutes.js';
 import curatorsRoutes from './routes/curatorsRoutes.js';
+import shopRoutes from './routes/shopRoutes.js';
 import { errorHandler, notFoundHandler } from './middleware/errorHandler.js';
 
 export function createApp() {
@@ -37,6 +38,7 @@ export function createApp() {
   app.use('/api/animals', animalsRoutes);
   app.use('/api/avito', avitoRoutes);
   app.use('/api/curators', curatorsRoutes);
+  app.use('/api/shop', shopRoutes);
 
   app.use(notFoundHandler);
   app.use(errorHandler);

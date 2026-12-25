@@ -69,6 +69,49 @@ export function serializeExternalListing(listing) {
   };
 }
 
+/** Позиция мини-магазина «Помогите нам». id — slug, он же используется в корзине. */
+export function serializeShopProduct(product) {
+  return {
+    id: product.slug,
+    slug: product.slug,
+    title: product.title,
+    category: product.category,
+    kind: product.kind,
+    icon: product.icon,
+    unit: product.unit,
+    forWhom: product.forWhom,
+    description: product.description,
+    price: product.price,
+  };
+}
+
+/** Заказ для ответа API: без контактов покупателя, но с номером, итогом и статусом. */
+export function serializeShopOrder(order) {
+  const value = typeof order.toObject === 'function' ? order.toObject() : order;
+  const payment = value.payment ?? {};
+
+  return {
+    id: value._id?.toString?.() ?? value.id,
+    number: value.number,
+    items: (value.items ?? []).map((item) => ({
+      productId: item.slug,
+      title: item.title,
+      quantity: item.quantity,
+      price: item.price,
+      lineTotal: item.lineTotal,
+    })),
+    total: value.total,
+    payment: {
+      method: payment.method,
+      mode: payment.mode,
+      status: payment.status,
+      last4: payment.last4,
+      reference: payment.reference,
+    },
+    createdAt: value.createdAt,
+  };
+}
+
 export function serializeAnimal(animal) {
   const curatorSlug =
     animal.curator && typeof animal.curator === 'object'

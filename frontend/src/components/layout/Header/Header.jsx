@@ -52,6 +52,9 @@ export function Header() {
           <NavLink to="/curators" className={navLinkClass}>
             Кураторы
           </NavLink>
+          <NavLink to="/help" className={navLinkClass}>
+            Помогите нам
+          </NavLink>
           <NavLink to="/account" className={navLinkClass}>
             Личный кабинет
           </NavLink>
@@ -156,6 +159,9 @@ export function Header() {
             </NavLink>
             <NavLink to="/curators" className={styles.mobileLink} onClick={closeMenu}>
               Кураторы
+            </NavLink>
+            <NavLink to="/help" className={styles.mobileLink} onClick={closeMenu}>
+              Помогите нам
             </NavLink>
             <NavLink to="/account" className={styles.mobileLink} onClick={closeMenu}>
               Личный кабинет
