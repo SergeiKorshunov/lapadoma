@@ -6,6 +6,7 @@ import authRoutes from './routes/authRoutes.js';
 import animalsRoutes from './routes/animalsRoutes.js';
 import avitoRoutes from './routes/avitoRoutes.js';
 import curatorsRoutes from './routes/curatorsRoutes.js';
+import healthRoutes from './routes/healthRoutes.js';
 import shopRoutes from './routes/shopRoutes.js';
 import { errorHandler, notFoundHandler } from './middleware/errorHandler.js';
 
@@ -31,10 +32,7 @@ export function createApp() {
 
   app.use(express.json({ limit: '1mb' }));
 
-  app.get('/api/health', (_req, res) => {
-    res.json({ ok: true, service: 'lapadoma-api', time: new Date().toISOString() });
-  });
-
+  app.use('/api/health', healthRoutes);
   app.use('/api/auth', authRoutes);
   app.use('/api/admin', adminRoutes);
   app.use('/api/animals', animalsRoutes);
