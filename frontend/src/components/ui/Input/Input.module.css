@@ -97,10 +97,11 @@
 }
 
 .select {
-  padding-right: 42px;
+  padding-right: 34px;
+  padding-left: 14px;
   background-image: var(--color-select-arrow);
   background-repeat: no-repeat;
-  background-position: right 16px center;
+  background-position: right 12px center;
   background-size: 16px;
   appearance: none;
   cursor: pointer;

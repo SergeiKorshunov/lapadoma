@@ -61,7 +61,7 @@
   --font-body: 'Manrope Variable', 'Manrope', system-ui, sans-serif;
 
   /* Ритм и формы */
-  --container: 1180px;
+  --container: 1240px;
   --page-gutter: clamp(18px, 4vw, 32px);
   --radius-sm: 12px;
   --radius-md: 18px;
