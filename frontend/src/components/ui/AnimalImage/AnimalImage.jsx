@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { withBasePath } from '@/utils/withBasePath';
 
 /**
  * Картинка питомца с запасным вариантом.
@@ -20,7 +21,7 @@ export function AnimalImage({ animal, alt, ...rest }) {
   return (
     <img
       {...rest}
-      src={src}
+      src={withBasePath(src)}
       alt={alt}
       onError={() => {
         if (src !== fallback) setSrc(fallback);

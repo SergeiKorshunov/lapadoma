@@ -27,6 +27,27 @@ git push
 
 Вариант сайта: https://SergeiKorshunov.github.io/lapadoma/
 
+## Публикация на GitHub Pages
+
+GitHub Pages обслуживает frontend по пути `/lapadoma/`, а данные получает с backend на Render.
+
+```powershell
+cd C:\Users\Сергей\Documents\deepseek-harness\default-workspace\animal-shelter\frontend
+npm run deploy
+```
+
+Команда `npm run deploy`:
+
+- собирает frontend в режиме `gh-pages` с `base: "/lapadoma/"`;
+- передаёт React Router `basename: "/lapadoma"`;
+- кладёт в сборку `404.html` для прямых ссылок на внутренние страницы;
+- берёт `VITE_API_URL` из `frontend/.env.gh-pages` (адрес API Render, не localhost);
+- публикует содержимое `dist` в ветку `gh-pages`.
+
+Для Render используется обычная команда `npm run build` — там сайт открывается из корня, поэтому `base` остаётся `/`.
+
+Backend разрешает CORS для `https://sergeikorshunov.github.io`. Для карты на GitHub Pages нужно, чтобы домен `https://sergeikorshunov.github.io` был разрешён в настройках ключа Яндекс.Карт (HTTP Referer).
+
 Структура проекта
 
 ```

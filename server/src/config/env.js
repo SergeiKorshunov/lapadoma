@@ -11,6 +11,27 @@ if (
   );
 }
 
+const defaultClientOrigins = [
+  'http://localhost:5173',
+  'http://127.0.0.1:5173',
+  'http://localhost:4173',
+  'http://127.0.0.1:4173',
+];
+
+// GitHub Pages — зеркало frontend. Даже если CLIENT_ORIGIN на Render задан
+// только для onrender-домена, зеркало должно иметь доступ к API.
+const GITHUB_PAGES_ORIGIN = 'https://sergeikorshunov.github.io';
+
+const clientOrigins = [
+  ...new Set([
+    ...(process.env.CLIENT_ORIGIN ?? defaultClientOrigins.join(','))
+      .split(',')
+      .map((origin) => origin.trim())
+      .filter(Boolean),
+    GITHUB_PAGES_ORIGIN,
+  ]),
+];
+
 export const env = {
   nodeEnv: process.env.NODE_ENV ?? 'development',
   port: Number(process.env.PORT) || 4000,
@@ -18,13 +39,7 @@ export const env = {
   jwtSecret: process.env.JWT_SECRET ?? DEFAULT_JWT_SECRET,
   jwtExpiresIn: process.env.JWT_EXPIRES_IN ?? '7d',
   bcryptRounds: Number(process.env.BCRYPT_ROUNDS) || 10,
-  clientOrigins: (
-    process.env.CLIENT_ORIGIN ??
-    'http://localhost:5173,http://127.0.0.1:5173,http://localhost:4173,http://127.0.0.1:4173'
-  )
-    .split(',')
-    .map((origin) => origin.trim())
-    .filter(Boolean),
+  clientOrigins,
   // Email-адреса администраторов (через запятую). Админ-доступ получает
   // только существующий пользователь с одним из этих адресов.
   adminEmails: (process.env.ADMIN_EMAILS ?? '')

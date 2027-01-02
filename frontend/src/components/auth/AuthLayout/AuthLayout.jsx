@@ -1,4 +1,5 @@
 import { PawPrint } from 'lucide-react';
+import { withBasePath } from '@/utils/withBasePath';
 import styles from './AuthLayout.module.css';
 
 /**
@@ -18,7 +19,13 @@ export function AuthLayout({
       <div className="container">
         <div className={styles.card}>
           <div className={styles.visual}>
-            <img className={styles.image} src={image} alt={imageAlt} width="900" height="720" />
+            <img
+              className={styles.image}
+              src={withBasePath(image)}
+              alt={imageAlt}
+              width="900"
+              height="720"
+            />
             <div className={styles.overlay} aria-hidden="true" />
 
             <span className={styles.brandBadge}>

@@ -35,33 +35,47 @@ import { NotFoundPage } from '@/pages/NotFoundPage/NotFoundPage';
  * Приватный родительский маршрут без path нужен только для проверки доступа:
  * его дети рендерятся через <Outlet />, если пользователь авторизован.
  */
-export const router = createBrowserRouter([
-  {
-    element: <Layout />,
-    children: [
-      { index: true, element: <HomePage /> },
-      { path: 'animals/:animalId', element: <AnimalPage /> },
-      { path: 'curators', element: <CuratorsPage /> },
-      { path: 'map', element: <MapPage /> },
-      { path: 'help', element: <HelpPage /> },
-      { path: 'login', element: <LoginPage /> },
-      { path: 'register', element: <RegisterPage /> },
+// На Render base = "/", на GitHub Pages base = "/lapadoma/".
+// React Router должен знать этот префикс, иначе внутренние маршруты
+// и ссылки будут строиться от корня github.io, а не от пути проекта.
+const routerBasename =
+  import.meta.env.BASE_URL === '/'
+    ? '/'
+    : import.meta.env.BASE_URL.replace(/\/$/, '');
 
-      {
-        element: <PrivateRoute />,
-        children: [
-          { path: 'account', element: <AccountPage /> },
-          { path: 'account/animals/new', element: <AddAnimalPage /> },
-          { path: 'account/animals/:animalId/edit', element: <EditAnimalPage /> },
-        ],
-      },
+export const router = createBrowserRouter(
+  [
+    {
+      element: <Layout />,
+      children: [
+        { index: true, element: <HomePage /> },
+        { path: 'animals/:animalId', element: <AnimalPage /> },
+        { path: 'curators', element: <CuratorsPage /> },
+        { path: 'map', element: <MapPage /> },
+        { path: 'help', element: <HelpPage /> },
+        { path: 'login', element: <LoginPage /> },
+        { path: 'register', element: <RegisterPage /> },
 
-      {
-        element: <AdminRoute />,
-        children: [{ path: 'admin', element: <AdminOrdersPage /> }],
-      },
+        {
+          element: <PrivateRoute />,
+          children: [
+            { path: 'account', element: <AccountPage /> },
+            { path: 'account/animals/new', element: <AddAnimalPage /> },
+            {
+              path: 'account/animals/:animalId/edit',
+              element: <EditAnimalPage />,
+            },
+          ],
+        },
 
-      { path: '*', element: <NotFoundPage /> },
-    ],
-  },
-]);
+        {
+          element: <AdminRoute />,
+          children: [{ path: 'admin', element: <AdminOrdersPage /> }],
+        },
+
+        { path: '*', element: <NotFoundPage /> },
+      ],
+    },
+  ],
+  { basename: routerBasename },
+);

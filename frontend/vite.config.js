@@ -1,7 +1,11 @@
+import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath, URL } from "node:url";
-import { defineConfig } from "vite";
+import { defineConfig, loadEnv } from "vite";
 import react from "@vitejs/plugin-react";
+
+const frontendRoot = fileURLToPath(new URL(".", import.meta.url));
+const distDir = path.join(frontendRoot, "dist");
 
 /**
  * Делает имена CSS-модулей читаемыми в браузере.
@@ -43,23 +47,71 @@ function createReadableClassName(localName, filename) {
   return `${blockName}${local.charAt(0).toUpperCase()}${local.slice(1)}`;
 }
 
-export default defineConfig({
-  plugins: [react()],
-  css: {
-    modules: {
-      generateScopedName: createReadableClassName,
+/**
+ * GitHub Pages отдаёт 404.html для любого неизвестного пути.
+ * Копия index.html в 404.html позволяет React Router открыть внутреннюю
+ * страницу по прямой ссылке (например, /lapadoma/animals/123).
+ */
+function ghPagesSpaFallback() {
+  return {
+    name: "gh-pages-spa-fallback",
+    apply: "build",
+    closeBundle() {
+      const indexFile = path.join(distDir, "index.html");
+      const fallbackFile = path.join(distDir, "404.html");
+
+      if (fs.existsSync(indexFile)) {
+        fs.copyFileSync(indexFile, fallbackFile);
+      }
     },
-  },
-  resolve: {
-    alias: {
-      "@": fileURLToPath(new URL("./src", import.meta.url)),
+  };
+}
+
+/**
+ * GitHub Pages обслуживается по HTTPS и находится по адресу
+ * https://sergeikorshunov.github.io/lapadoma/. Для сборки под него
+ * API обязан быть на Render, а не на localhost.
+ */
+function validateGitHubPagesApiUrl(mode) {
+  const env = loadEnv(mode, frontendRoot, "");
+  const apiUrl = env.VITE_API_URL ?? "";
+  const pointsToLocalhost =
+    /(^|:\/\/)(localhost|127\.0\.0\.1)(:|\/|$)/.test(apiUrl);
+
+  if (!apiUrl || pointsToLocalhost || !apiUrl.startsWith("https://")) {
+    throw new Error(
+      "Для GitHub Pages задайте HTTPS-адрес API в frontend/.env.gh-pages: " +
+        "VITE_API_URL=https://lapadoma-api.onrender.com/api",
+    );
+  }
+}
+
+export default defineConfig(({ mode }) => {
+  const isGitHubPages = mode === "gh-pages";
+
+  if (isGitHubPages) {
+    validateGitHubPagesApiUrl(mode);
+  }
+
+  return {
+    // Render открывает сайт из корня (/), GitHub Pages — из /lapadoma/.
+    base: isGitHubPages ? "/lapadoma/" : "/",
+    plugins: [react(), ...(isGitHubPages ? [ghPagesSpaFallback()] : [])],
+    css: {
+      modules: {
+        generateScopedName: createReadableClassName,
+      },
     },
-    base: "/lapadoma/",
-  },
-  server: {
-    host: "0.0.0.0", // доступ к сайту с других устройств в локальной сети и для проверки темы, обоев и портретов на телефоне
-    port: 5173,
-    strictPort: true, // рекомендуется, чтобы Vite не переключался на другой порт молча
-    open: false,
-  },
+    resolve: {
+      alias: {
+        "@": fileURLToPath(new URL("./src", import.meta.url)),
+      },
+    },
+    server: {
+      host: "0.0.0.0", // доступ к сайту с других устройств в локальной сети и для проверки темы, обоев и портретов на телефоне
+      port: 5173,
+      strictPort: true, // рекомендуется, чтобы Vite не переключался на другой порт молча
+      open: false,
+    },
+  };
 });

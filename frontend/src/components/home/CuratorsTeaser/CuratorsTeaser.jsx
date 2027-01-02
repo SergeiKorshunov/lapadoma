@@ -3,6 +3,7 @@ import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { CuratorMark } from '@/components/ui';
 import { useCurators } from '@/hooks/useCurators';
 import { curatorThemeStyle } from '@/utils/curatorTheme';
+import { withBasePath } from '@/utils/withBasePath';
 import styles from './CuratorsTeaser.module.css';
 
 /**
@@ -42,7 +43,7 @@ export function CuratorsTeaser() {
               <span className={styles.portraitWrap}>
                 <img
                   className={styles.portrait}
-                  src={curator.image}
+                  src={withBasePath(curator.image)}
                   alt=""
                   width="900"
                   height="720"

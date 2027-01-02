@@ -1,4 +1,5 @@
 import { cn } from '@/utils/cn';
+import { withBasePath } from '@/utils/withBasePath';
 import styles from './AvitoBadge.module.css';
 
 /**
@@ -12,7 +13,7 @@ export function AvitoBadge({ isDemo = false, className }) {
     <span className={cn(styles.badge, className)}>
       <img
         className={styles.icon}
-        src="/images/avito-icon.svg"
+        src={withBasePath('/images/avito-icon.svg')}
         alt=""
         width="18"
         height="17"

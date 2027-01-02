@@ -5,6 +5,7 @@ import { Breadcrumbs } from '@/components/ui/Breadcrumbs/Breadcrumbs';
 import { Button, Card, CuratorMark } from '@/components/ui';
 import { useCurators } from '@/hooks/useCurators';
 import { curatorThemeStyle } from '@/utils/curatorTheme';
+import { withBasePath } from '@/utils/withBasePath';
 import { pluralize } from '@/utils/formatAge';
 import styles from './CuratorsPage.module.css';
 
@@ -80,7 +81,7 @@ export function CuratorsPage() {
                   <div className={styles.portraitWrap}>
                     <img
                       className={styles.portrait}
-                      src={curator.image}
+                      src={withBasePath(curator.image)}
                       alt={`Куратор ${curator.name}`}
                       width="900"
                       height="720"
